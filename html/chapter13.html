@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 13: 数据集速查表 (Appendix A)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">以对话控制车载/智能家居设备与对话驱动 GUI Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：问题定义与交互范式</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：传统方法回顾：从规则到端到端（得失）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：与 MLLM 结合：对话系统组件重构与多模态上下文</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：车载对话控制：能力栈、约束与落地架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：智能家居对话控制：协议生态、权限模型与本地化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：GUI Agent 前史：RPA、可访问性树与 DOM 自动化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：基于 MLLM 的 GUI Agent：总体架构（Observe–Plan–Act 闭环）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13: 数据集速查表 (Appendix A)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-13-appendix-a">Chapter 13: 数据集速查表 (Appendix A)</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在构建基于 MLLM 的对话控制系统（车载/家居）或 GUI Agent 时，数据不仅是燃料，更是定义系统行为边界的模具。不同于通用的 NLP 任务，Agent 任务的数据集通常包含复杂的<strong>多模态轨迹（Trajectories）</strong>——即“环境状态（截图/DOM）+ 动作（点击/滑动）+ 反馈”的序列。</p>
+<p>本章旨在为工程师提供一份<strong>全景式的数据集速查指南</strong>。我们不仅列出下载链接，更从工程落地角度，分析每个数据集的<strong>“含金量”</strong>与<strong>“坑”</strong>。</p>
+<p><strong>本章内容覆盖：</strong></p>
+<ol>
+<li><strong>GUI/Web/Mobile/Desktop Agent</strong>：从点击预测到端到端任务规划。</li>
+<li><strong>智能家居与指令控制</strong>：从简单的开灯指令到复杂的带逻辑槽位填充。</li>
+<li><strong>车载与声学环境</strong>：涵盖车内高噪、多音区、多通道语音数据。</li>
+<li><strong>任务型对话（TOD）</strong>：多轮状态跟踪与策略优化。</li>
+<li><strong>视觉定位（Grounding）专项</strong>：专门训练模型“看图找坐标”的数据。</li>
+</ol>
+<p><strong>学习目标</strong>：</p>
+<ul>
+<li>能够根据业务场景（如：纯视觉手机操作 vs 基于 DOM 的网页操作）选定最佳的基础数据集。</li>
+<li>理解不同数据集的<strong>动作空间差异</strong>（坐标点 vs 元素ID vs Python代码），并在模型设计时适配。</li>
+<li>掌握<strong>许可证（License）</strong>的红线，区分 Research Only 与 Commercial Friendly。</li>
+<li>学会利用<strong>合成数据</strong>填补开源数据的空白。</li>
+</ul>
+<hr />
+<h2 id="2">2. 核心速查表字段说明</h2>
+<p>在阅读后续表格前，请先理解以下字段的工程含义：</p>
+<ul>
+<li><strong>模态 (Modality)</strong>:<ul>
+<li><code>DOM/HTML</code>: 结构化文本，易于处理但容易 Token 溢出。</li>
+<li><code>Screenshot</code>: 纯视觉，通用性强但对分辨率和 OCR 依赖大。</li>
+<li><code>A11y Tree</code>: 可访问性树，DOM 的简化版，移动端常用。</li>
+</ul>
+</li>
+<li><strong>动作空间 (Action Space)</strong>:<ul>
+<li><code>Element ID</code>: 选择具体的 DOM 节点（依赖解析器）。</li>
+<li><code>Coord (x,y)</code>: 输出像素坐标（最通用，但难训练）。</li>
+<li><code>Script/Code</code>: 生成 Python/JS 代码执行（适合复杂逻辑）。</li>
+</ul>
+</li>
+<li><strong>任务粒度</strong>:<ul>
+<li><code>Grounding</code>: 给指令找位置（单步）。</li>
+<li><code>Single-step</code>: 给指令做动作（单步）。</li>
+<li><code>Multi-step</code>: 长程任务，需规划和记忆。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="3-gui-web-mobile-desktop-agent">3. GUI / Web / Mobile / Desktop Agent 数据集</h2>
+<p>这是 MLLM Agent 最活跃的领域。数据通常分为 <strong>静态理解（Grounding）</strong> 和 <strong>动态轨迹（Trajectories）</strong> 两类。</p>
+<h3 id="31-web-browser-web-agent">3.1 Web &amp; Browser 环境 (Web Agent)</h3>
+<p>| 数据集名称 | 任务类型 | 输入模态 | 动作空间 | 规模 | 许可证 | 核心评价 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">任务类型</th>
+<th style="text-align: left;">输入模态</th>
+<th style="text-align: left;">动作空间</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">许可证</th>
+<th style="text-align: left;">核心评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mind2Web</strong></td>
+<td style="text-align: left;">General Web</td>
+<td style="text-align: left;">HTML + 截图</td>
+<td style="text-align: left;">Element ID</td>
+<td style="text-align: left;">2K 网站, 20K 任务</td>
+<td style="text-align: left;">CC-BY-NC</td>
+<td style="text-align: left;"><strong>首选基石</strong>。涵盖广泛的真实网站。提供筛选过的 DOM，训练模型理解网页结构的必选数据。分为 Train/Test (Cross-website)。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebArena</strong></td>
+<td style="text-align: left;">Benchmark</td>
+<td style="text-align: left;">HTML + A11y</td>
+<td style="text-align: left;">Python Func</td>
+<td style="text-align: left;">4 个自建环境</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>评测金标准</strong>。不是离线数据集，而是可交互的 Gym 环境。必须在此刷榜才能证明 Agent 的真实能力。注重功能正确性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VisualWebArena</strong></td>
+<td style="text-align: left;">Benchmark</td>
+<td style="text-align: left;">截图 + DOM</td>
+<td style="text-align: left;">Python Func</td>
+<td style="text-align: left;">基于 WebArena</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>多模态评测</strong>。加入了需要看图才能做的任务（如“买那件蓝色的衬衫”），弥补了 WebArena 纯文本的短板。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebLINX</strong></td>
+<td style="text-align: left;">Conversational</td>
+<td style="text-align: left;">HTML + 截图</td>
+<td style="text-align: left;">Element ID</td>
+<td style="text-align: left;">100K 轮次</td>
+<td style="text-align: left;">CC-BY-NC</td>
+<td style="text-align: left;"><strong>多轮对话导航</strong>。强调 Agent 与用户的多轮互动（澄清、拒绝）。包含完整的 DOM 树历史，上下文极长。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebShop</strong></td>
+<td style="text-align: left;">Simulation</td>
+<td style="text-align: left;">文本/HTML</td>
+<td style="text-align: left;">Search/Click</td>
+<td style="text-align: left;">1.1M 商品</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>电商专项</strong>。模拟亚马逊。适合研究商品搜索、属性筛选（颜色/尺码）等细粒度交互逻辑。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MiniWoB++</strong></td>
+<td style="text-align: left;">RL Env</td>
+<td style="text-align: left;">HTML/截图</td>
+<td style="text-align: left;">Click/Type</td>
+<td style="text-align: left;">100+ 任务</td>
+<td style="text-align: left;">Apache 2.0</td>
+<td style="text-align: left;"><strong>算法验证场</strong>。简单的微型任务。适合快速验证 RL 算法或新架构的收敛性，不适合训练通用 Agent。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-mobile-androidios">3.2 Mobile (Android/iOS) 环境</h3>
+<p>| 数据集名称 | 任务类型 | 输入模态 | 动作空间 | 规模 | 许可证 | 核心评价 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">任务类型</th>
+<th style="text-align: left;">输入模态</th>
+<th style="text-align: left;">动作空间</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">许可证</th>
+<th style="text-align: left;">核心评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AITW (Android In The Wild)</strong></td>
+<td style="text-align: left;">Trajectories</td>
+<td style="text-align: left;">截图 + A11y</td>
+<td style="text-align: left;">Coord / Type</td>
+<td style="text-align: left;">715K 轨迹</td>
+<td style="text-align: left;">CC-BY 4.0</td>
+<td style="text-align: left;"><strong>目前最大</strong>。Google 出品。包含 Install, Shopping, Google Apps 等子集。做手机 Agent 绕不开的数据，但需注意其主要针对 Google 系应用。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RICO</strong></td>
+<td style="text-align: left;">UI Layout</td>
+<td style="text-align: left;">截图 + View</td>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;">66K 屏幕</td>
+<td style="text-align: left;">Custom</td>
+<td style="text-align: left;"><strong>UI 理解鼻祖</strong>。主要用于训练 UI 组件识别、布局理解。虽然较老，但作为预训练数据（Pre-training）仍然极具价值。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Screen2Words</strong></td>
+<td style="text-align: left;">Captioning</td>
+<td style="text-align: left;">截图</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">112K 描述</td>
+<td style="text-align: left;">Apache 2.0</td>
+<td style="text-align: left;"><strong>屏幕摘要</strong>。让模型学会“用文字描述屏幕上有什么”。对于训练多模态理解模块非常有帮助。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Motif</strong></td>
+<td style="text-align: left;">Goal-Oriented</td>
+<td style="text-align: left;">截图</td>
+<td style="text-align: left;">Coord</td>
+<td style="text-align: left;">4.7K 任务</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>高层规划</strong>。专注于任务的可行性分析和更复杂的电商/预订流程。强调“不可满足”任务的处理。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AndroidWorld</strong></td>
+<td style="text-align: left;">Benchmark</td>
+<td style="text-align: left;">截图</td>
+<td style="text-align: left;">ADB Cmds</td>
+<td style="text-align: left;">116 任务</td>
+<td style="text-align: left;">CC-BY 4.0</td>
+<td style="text-align: left;"><strong>真实环境评测</strong>。提供了一个可交互的 Android 模拟器环境。评价指标完善，包括成功率和鲁棒性。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-desktop-os-cross-platform">3.3 Desktop / OS / Cross-Platform 环境</h3>
+<p>| 数据集名称 | 任务类型 | 输入模态 | 动作空间 | 规模 | 许可证 | 核心评价 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">任务类型</th>
+<th style="text-align: left;">输入模态</th>
+<th style="text-align: left;">动作空间</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">许可证</th>
+<th style="text-align: left;">核心评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>OSWorld</strong></td>
+<td style="text-align: left;">OS Benchmark</td>
+<td style="text-align: left;">截图/A11y</td>
+<td style="text-align: left;">Mouse/Key</td>
+<td style="text-align: left;">Ubuntu 环境</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>最强综合评测</strong>。跨应用工作流（Excel -&gt; Email -&gt; Web）。测基于虚拟机状态检查，非常硬核。当前 SOTA 模型通过率依然很低。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ScreenSpot</strong></td>
+<td style="text-align: left;">Grounding</td>
+<td style="text-align: left;">截图</td>
+<td style="text-align: left;">Coord (Bbox)</td>
+<td style="text-align: left;">600+ 图片</td>
+<td style="text-align: left;">CC-BY-NC</td>
+<td style="text-align: left;"><strong>纯视觉定位</strong>。涵盖 Mobile, Web, Desktop。专门评测模型“根据指令找图标/文字坐标”的能力（REC任务）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OmniACT</strong></td>
+<td style="text-align: left;">Desktop</td>
+<td style="text-align: left;">截图/Code</td>
+<td style="text-align: left;">Python Code</td>
+<td style="text-align: left;">脚本任务</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;"><strong>代码控制流</strong>。不输出坐标，而是输出可执行的 Python/AppleScript 代码来控制应用。适合办公自动化场景。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-slunlu">4. 智能家居与语音指令 (SLU/NLU)</h2>
+<p>此领域数据相对成熟，重点关注 <strong>意图识别 (Intent)</strong>、<strong>槽位填充 (Slot)</strong> 和 <strong>多语言支持</strong>。</p>
+<p>| 数据集名称 | 语言 | 标注格式 | 规模 | 适用场景 | 备注 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">语言</th>
+<th style="text-align: left;">标注格式</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">适用场景</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>MASSIVE</strong></td>
+<td style="text-align: left;">51语种</td>
+<td style="text-align: left;">Intent+Slot</td>
+<td style="text-align: left;">1M+</td>
+<td style="text-align: left;"><strong>通用NLU/多语言</strong></td>
+<td style="text-align: left;">Amazon 发布。含大量中文数据。智能家居意图覆盖极全（IoT, Audio, Calendar 等）。<strong>冷启动首选</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FSC (Fluent Speech Commands)</strong></td>
+<td style="text-align: left;">EN</td>
+<td style="text-align: left;">Action三元组</td>
+<td style="text-align: left;">30K</td>
+<td style="text-align: left;"><strong>端到端 SLU</strong></td>
+<td style="text-align: left;">专为智能家居设计。标签形式为 <code>{action: activate, object: lights, location: kitchen}</code>。适合做 Audio-to-Intent 模型。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SLURP</strong></td>
+<td style="text-align: left;">EN</td>
+<td style="text-align: left;">Audio+Intent</td>
+<td style="text-align: left;">72K</td>
+<td style="text-align: left;"><strong>复杂指令</strong></td>
+<td style="text-align: left;">比 FSC 更难，包含更自然的口语表达、多意图和上下文依赖。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bella</strong></td>
+<td style="text-align: left;">ZH (中文)</td>
+<td style="text-align: left;">Intent+Slot</td>
+<td style="text-align: left;">丰富</td>
+<td style="text-align: left;"><strong>中文家居助手</strong></td>
+<td style="text-align: left;">部分开源的中文家居指令集，常用于测试中文 NLU 的泛化性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Google Speech Commands</strong></td>
+<td style="text-align: left;">EN</td>
+<td style="text-align: left;">Keyword</td>
+<td style="text-align: left;">105K</td>
+<td style="text-align: left;"><strong>唤醒词/KWS</strong></td>
+<td style="text-align: left;">简单的单词（"On", "Off", "Up"）。适合训练端侧低功耗唤醒模型。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. 车载与噪声环境数据</h2>
+<p>车载数据的核心壁垒在于<strong>声学环境</strong>（胎噪、风噪、混响）和<strong>多通道</strong>（麦克风阵列）。</p>
+<h3 id="51">5.1 语音识别与声学场景</h3>
+<p>| 数据集名称 | 类型 | 内容描述 | 关键用途 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">内容描述</th>
+<th style="text-align: left;">关键用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AISHELL-4</strong></td>
+<td style="text-align: left;">中文</td>
+<td style="text-align: left;">会议/远场/多道</td>
+<td style="text-align: left;">虽然是会议场景，但其<strong>多通道 + 高重叠率 + 远场</strong>特性非常接近车内多人交谈环境，是开源界最接近车内声学的替代品。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hi-Mia</strong></td>
+<td style="text-align: left;">中文</td>
+<td style="text-align: left;">唤醒词/指令</td>
+<td style="text-align: left;">专门针对<strong>远场唤醒</strong>和干扰环境下的指令识别。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEMAND</strong></td>
+<td style="text-align: left;">噪声库</td>
+<td style="text-align: left;">18种环境噪声</td>
+<td style="text-align: left;">包含 <code>DKITCHEN</code>, <code>DLIVING</code> (家居) 和 <code>PCAR</code>, <code>TMETRO</code> (交通) 噪声。<strong>数据增强必备</strong>，用于混音制造伪车载数据。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>UTDrive</strong></td>
+<td style="text-align: left;">车载音频</td>
+<td style="text-align: left;">真实驾驶录音</td>
+<td style="text-align: left;">包含驾驶员在不同路况、车速、车窗状态下的语音。较老，但声学特征真实。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 车内交互与多模态</h3>
+<p>| 数据集名称 | 类型 | 内容描述 | 关键用途 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">内容描述</th>
+<th style="text-align: left;">关键用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DMD (Driver Monitoring Dataset)</strong></td>
+<td style="text-align: left;">视频/红外</td>
+<td style="text-align: left;">驾驶员状态</td>
+<td style="text-align: left;">包含分心、打哈欠、看手机等行为。用于辅助对话系统判断<strong>“是否该现在打扰司机”</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Drive&amp;Act</strong></td>
+<td style="text-align: left;">多模态</td>
+<td style="text-align: left;">车内动作识别</td>
+<td style="text-align: left;">识别车内人员的动作（如喝水、拿东西、交互中控屏）。用于构建主动服务 Agent。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-dst-policy">6. 任务型对话 (DST &amp; Policy)</h2>
+<p>虽然 LLM 具有强大的 Zero-shot 能力，但 <strong>DST（对话状态跟踪）</strong> 数据集对于定义业务逻辑、Schema 和 Slot 约束依然至关重要。</p>
+<p>| 数据集名称 | 语言 | 领域 | 核心价值 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据集名称</th>
+<th style="text-align: left;">语言</th>
+<th style="text-align: left;">领域</th>
+<th style="text-align: left;">核心价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>MultiWOZ 2.4</strong></td>
+<td style="text-align: left;">EN</td>
+<td style="text-align: left;">7个域 (酒店/火车等)</td>
+<td style="text-align: left;"><strong>学术界标杆</strong>。标注了详细的 <code>Belief State</code>。用于训练模型在多轮对话中精准跟踪用户需求（如：改时间、换地点）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CrossWOZ</strong></td>
+<td style="text-align: left;">ZH</td>
+<td style="text-align: left;">5个域 (北京旅游)</td>
+<td style="text-align: left;"><strong>中文标杆</strong>。数据量大，标注细致。包含用户模拟器（User Simulator），适合做强化学习（RL）训练 Policy。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RiSAWOZ</strong></td>
+<td style="text-align: left;">ZH</td>
+<td style="text-align: left;">12个域</td>
+<td style="text-align: left;">覆盖更广的中文领域，包含富文本回复和 API 调用逻辑。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SGD (Schema-Guided)</strong></td>
+<td style="text-align: left;">EN</td>
+<td style="text-align: left;">20个域</td>
+<td style="text-align: left;"><strong>Zero-shot 泛化</strong>。强调模型对未知 API（Schema）的适应能力。非常适合基 Plugin/Tool Calling 的 Agent 架构设计。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DuRecDial</strong></td>
+<td style="text-align: left;">ZH</td>
+<td style="text-align: left;">推荐+闲聊</td>
+<td style="text-align: left;">结合了<strong>推荐系统</strong>的对话。适合车载娱乐场景（如：“给我推荐一首适合下雨天听的歌”）。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7">7. 数据合成与增强：当开源不够用时</h2>
+<p>开源数据往往存在 Domain Gap（领域差异）。工程落地的关键通常在于如何构建<strong>合成数据流水线</strong>。</p>
+<ul>
+<li><strong>Self-Instruct / Self-Play</strong>:<ul>
+<li>利用 GPT-4 生成指令，再利用 Selenium/Playwright 在真实网页上执行，记录轨迹（Mind2Web 的构建方式）。</li>
+<li><em>Rule of Thumb</em>: 合成数据的 Prompt 必须包含“失败路径”，即要求 LLM 尝试点击错误元素并纠正，以增强鲁棒性。</li>
+</ul>
+</li>
+<li><strong>Acoustic Augmentation (声学增强)</strong>:<ul>
+<li><code>Clean Speech</code> (LibriSpeech/AISHELL) + <code>Noise</code> (DEMAND/Musan) + <code>RIR</code> (混响) = <code>Simulated In-Car Data</code>。</li>
+<li>使用 Pyroomacoustics 等工具模拟车内狭小空间的混响。</li>
+</ul>
+</li>
+<li><strong>UI Perturbation (UI 扰动)</strong>:<ul>
+<li>在练 GUI Agent 时，随机修改 HTML 中的 class name、id，或者随机插入广告 div，训练模型不依赖脆弱的 CSS Selector。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="8-rule-of-thumb">8. 本章小结与 Rule-of-Thumb</h2>
+<ul>
+<li><strong>Rule of Thumb 1 (GUI Starter)</strong>: 想要训练一个能操作网页的 Agent，先在 <strong>Mind2Web</strong> 上做 SFT（监督微调）让模型学会看 DOM，然后用 <strong>WebArena</strong> 环境做 RL（强化学习）或 Rejection Sampling（拒绝采样）来提升成功率。</li>
+<li><strong>Rule of Thumb 2 (Home Voice)</strong>: 智能家居的意图识别不要从零造轮子。直接使用 <strong>MASSIVE</strong> 的 Schema 和数据作为底座，针对你自己的特有设备（如：某种特殊的扫地机）做少量数据微调（Few-shot Finetuning）。</li>
+<li><strong>Rule of Thumb 3 (Car Grounding)</strong>: 车载领域极度缺乏公开的“语音-屏幕”对齐数据（如：“点击屏幕左上角的设置”）。通常需要采集车机截图，利用 <strong>Screen2Words</strong> 或 <strong>RICO</strong> 预训练的视觉模型进行半自动标注。</li>
+</ul>
+<hr />
+<h2 id="9">9. 练习题</h2>
+<h3 id="_1">基础题</h3>
+<ol>
+<li><strong>数据集匹配</strong>：你需要开发一个能够自动在 Airbnb 上预订房间的 Agent。你应该重点研究哪个数据集的格式和任务定义？为什么？</li>
+<li><strong>动作空间选择</strong>：WebArena 支持 Python 代码动作和坐标点击动作。对于一个需要跨页码翻页并抓取数据的任务，哪种动作空间更优？</li>
+<li><strong>多模态融合</strong>：在车载场景中，为什么仅使用 AISHELL（干净语音）训练的 ASR 模型在实车上效果极差？需要引入什么类型的数据进行增强？</li>
+<li><strong>Schema 泛化</strong>：你的家居系统每天都会接入新品牌的设备（API不同）。为了让对话系统不需要每天重新训练，你应该参考哪个数据集的架构设计？</li>
+</ol>
+<h3 id="_2">挑战题</h3>
+<ol start="5">
+<li><strong>数据清洗与隐私</strong>：你决定爬取公司内部的 ERP 系统操作日志来训练办公助手 Agent。这些日志包含大量的敏感数据（工资、合同）。请设计一个半自动化的数据脱敏和清洗流程，既保护隐私又保留 UI 的结构语义。</li>
+<li><strong>Sim-to-Real Gap</strong>：在 MiniWoB++ 上训练达到 99% 成功率的 Agent，直接部署到真实互联网上通常会失败。请列举三个导致这种“虚高”的具体技术原因，并提出缓解方案。</li>
+</ol>
+<details>
+<summary><strong>点击查看参考答案</strong></summary>
+<p><strong>基础题答案：</strong></p>
+<ol>
+<li><strong>Mind2Web 或 Motif</strong>。<ul>
+<li>Mind2Web 包含真实网站的订票/预订任务，具有处理日历选择器、下拉菜单等复杂 DOM 的先验知识。Motif 则包含预订类任务的高层规划逻辑。</li>
+</ul>
+</li>
+<li><strong>Python 代码 (Script) 更优</strong>。<ul>
+<li>翻页和抓取涉及循环结构和结构化数据提取，生成一段 JS/Python 脚本比连续预测几百次点击（Click）更稳定、更高效。</li>
+</ul>
+</li>
+<li><strong>缺乏噪声和混响适应</strong>。<ul>
+<li>实车环境有严重的风噪、胎噪和车厢混响。必须引入 <strong>DEMAND</strong> 等噪声库进行加噪训练，或使用 <strong>AISHELL-4</strong> 等远场数据进行微调。</li>
+</ul>
+</li>
+<li><strong>SGD (Schema-Guided Dialogue)</strong>。<ul>
+<li>SGD 数据集的核心思想是将 API 定义（Schema）作为 Prompt 输入给模型，而不是固化在模型参数里。这允许模型通过阅读新的 API 描述来实现 Zero-shot 调用。</li>
+</ul>
+</li>
+</ol>
+<p><strong>挑战题答案：</strong></p>
+<ol start="5">
+<li><strong>脱敏清洗流程</strong>：<ul>
+<li><strong>字段识别</strong>：利用 NER（命名实体识别）模型识别截图或 DOM 中的人名、金额、ID。</li>
+<li><strong>替换策略</strong>：<ul>
+<li><em>DOM 层</em>：将真实值替换为占位符（如 <code>&lt;NAME&gt;</code>, <code>&lt;AMOUNT&gt;</code>），或使用 Faker 库生成同格式假数据。</li>
+<li><em>视觉层</em>：在截图上对敏感区域进行高斯模糊，或者用相同字体、颜色的假数据文字覆盖（In-painting）。</li>
+</ul>
+</li>
+<li><strong>语义保留</strong>：确保替换后的数据在逻辑上是一致的（例如：列表中的总金额 = 各项金额之和），否则会破坏 Agent 的推理训练。</li>
+</ul>
+</li>
+<li><strong>Sim-to-Real Gap 原因及方案</strong>：<ul>
+<li><strong>原因 1：延迟与异步</strong>。真实网页加载慢，有 Skeleton 屏。Sim 环境通常瞬间完成。<ul>
+<li><em>方案</em>：训练数据中加入随机 <code>Wait</code> 动作；推理时通过视觉变化检测页面是否 Stable。</li>
+</ul>
+</li>
+<li><strong>原因 2：DOM 动态性</strong>。真实网页 ID 经常变（React/Vue 自动生成），Sim 环境 ID 固定。<ul>
+<li><em>方案</em>：训练时 Drop 掉所有 <code>id</code> 属性，强迫模型根据语义属性（label, aria-label, text）和相对位置定位。</li>
+</ul>
+</li>
+<li><strong>原因 3：容错率</strong>。Sim 环境点偏一点可能不算错，真实环境点偏可能触发广告或关闭窗口。<ul>
+<li><em>方案</em>：引入 <strong>Set-of-Mark (SoM)</strong> 提示法，在截图上覆盖数字标签，让模型预测标签编号而非坐标。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="10-gotchas">10. 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="101-license-contamination">10.1 许可证陷阱 (License Contamination)</h3>
+<ul>
+<li><strong>陷阱</strong>：CC-BY-NC（非商用）数据集不仅不能用于训练商用模型，甚至不能用于<strong>生成合成数据</strong>来训练商用模型（这被称为 Derivative Work）。</li>
+<li><strong>对策</strong>：如果你的产品要商用，请严格筛选 <strong>MIT / Apache 2.0 / CC-BY 4.0</strong> 协议的数据集（如 WebArena, WebShop, AITW）。对于 CC-BY-NC 数据，仅用于离线评测（Benchmark），不可混入训练集。</li>
+</ul>
+<h3 id="102-dom-token-limit">10.2 DOM 过长 (Token Limit)</h3>
+<ul>
+<li><strong>陷阱</strong>：直接将电商网站的完整 HTML 喂给 LLM，导致 Token 爆炸或模型注意力涣散。</li>
+<li><strong>调试</strong>：必须实现 <strong>DOM Pruning（剪枝）</strong> 算法。<ul>
+<li>删除 <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;svg&gt;</code> 内部内容。</li>
+<li>删除不可见节点（<code>display: none</code>, <code>visibility: hidden</code>）。</li>
+<li>提取关键属性（交互元素、文本节点），简化为紧凑格式（如 HTML 的简化版或 Accessibility Tree）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="103">10.3 坐标原点不一致</h3>
+<ul>
+<li><strong>陷阱</strong>：Mobile 数据通常包含状态栏，坐标原点在屏幕左上角。Web 数据可能是相对于浏览器视口（Viewport）或整个页面（Page）。混用数据会导致点击位置发生纵向偏移。</li>
+<li><strong>对策</strong>：统一将所有坐标归一化到 <code>[0, 1000]</code> 的相对空间，并在推理时根据当视口大小还原。</li>
+</ul>
+<h3 id="104">10.4 视觉与文本的冲突</h3>
+<ul>
+<li><strong>陷阱</strong>：在 GUI Agent 中，有时 DOM 里的文字（如 <code>aria-label="Submit"</code>）和截图上的文字（OCR 识别为 "Search"）不一致（常见于图标按钮）。</li>
+<li><strong>对策</strong>：相信截图。视觉是用户看到的真实情况，DOM 标注可能由开发人员遗漏或写错。在训练时，引入 <strong>OCR 修正</strong> 步骤。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter12.html" class="nav-link prev">← Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</a><a href="chapter14.html" class="nav-link next">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

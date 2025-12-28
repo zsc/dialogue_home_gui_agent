@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">以对话控制车载/智能家居设备与对话驱动 GUI Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：问题定义与交互范式</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：传统方法回顾：从规则到端到端（得失）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：与 MLLM 结合：对话系统组件重构与多模态上下文</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：车载对话控制：能力栈、约束与落地架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：智能家居对话控制：协议生态、权限模型与本地化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：GUI Agent 前史：RPA、可访问性树与 DOM 自动化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：基于 MLLM 的 GUI Agent：总体架构（Observe–Plan–Act 闭环）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13: 数据集速查表 (Appendix A)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-10">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在前面的章节中，我们已经设计了 Agent 的架构（感知-规划-执行）。然而，直接使用未经微调的通用 MLLM（如 GPT-4V, Gemini 1.5 Pro）作为内核，通常面临严重的“落地鸿沟”：</p>
+<ol>
+<li><strong>动作不精确</strong>：模型能描述“点击那个红色的按钮”，但无法输出精准的 <code>(x=256, y=512)</code> 坐标。</li>
+<li><strong>幻觉操作</strong>：在复杂长链路任务中，模型容易臆造不存在的 API 或按钮，或者在任务未完成时提前终止。</li>
+<li><strong>环境适应性差</strong>：通用模型习惯于“回答问题”，而不习惯于“改变状态”</li>
+</ol>
+<p>本章的核心任务是将“世界知识模型”（World Knowledge Model）转化为“环境交互模型”（Environment Interaction Model）。我们将深入探讨如何构建高质量的轨迹数据（Data Construction），如何利用模仿学习（Behavioral Cloning/SFT）注入操作技能，以及如何通过偏好学习（DPO/RLHF）和强化学习解决对齐与鲁棒性问题。</p>
+<hr />
+<h2 id="2">2. 核心论述</h2>
+<h3 id="21">2.1 训练目标的四重奏</h3>
+<p>训练一个 GUI/控制 Agent 不仅仅是训练一个“分类器”，而是需要同时优化以下四个目标：</p>
+<ol>
+<li>
+<p><strong>Grounding（视觉定位）</strong>：</p>
+<ul>
+<li><em>任务</em>：给定文本描述（RefExp），输出 Bounding Box 或中心点坐标。</li>
+<li><em>难点</em>：通用 ViT (Vision Transformer) 通常使用 14x14 或 16x16 的 Patch，对于 1920x1080 屏幕上的小图标（如 16x16 像素的“关闭”叉号），其空间分辨率严重不足。</li>
+<li><em>训练策略</em>：引入<strong>坐标离散化（Coordinate Discretization）</strong>，将 0-1 的连续空间映射为 0-1000 的离散 Token。</li>
+</ul>
+</li>
+<li>
+<p><strong>Logic &amp; Planning（逻辑与规划）</strong>：</p>
+<ul>
+<li><em>任务</em>：给定当前状态和历史，生成合理的下一步动作类型（如 <code>click</code> vs <code>type</code> vs <code>scroll</code>）。</li>
+<li><em>难点</em>：因果推理。模型需要理解“点击这里会导致页面跳转”，而不是仅仅做图像匹配。</li>
+</ul>
+</li>
+<li>
+<p><strong>Format Constraints（格式约束）</strong>：</p>
+<ul>
+<li><em>任务</em>：输出必须符合严格的 JSON Schema 或函数调用协议。</li>
+<li><em>训练策略</em>：在 SFT 阶段强行约束输出格式，或使用语法掩码（Grammar Masking）。</li>
+</ul>
+</li>
+<li>
+<p><strong>State Verification（状态验证）</strong>：</p>
+<ul>
+<li><em>任务</em>：判断当前页面是否就是目标页面。</li>
+<li><em>重要性</em>：这是 Agent 知道“何时停止”的关键。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>Rule-of-Thumb 10.1</strong>：<strong>混合数据配比是关键</strong>。不要只用端到端轨迹训练。经验配比：</p>
+<ul>
+<li><strong>50% 轨迹数据 (Trajectory)</strong>：<code>(State_t, History) -&gt; Action_t</code></li>
+<li><strong>30% 定位数据 (Grounding)</strong>：<code>"Click the search icon" -&gt; [0.85, 0.12]</code></li>
+<li><strong>10% 状态描述数据 (Captioning)</strong>：<code>Image -&gt; "This is the checkout page"</code></li>
+<li><strong>10% 负样本/纠错数据</strong>：<code>Error State -&gt; "Go Back"</code></li>
+</ul>
+</blockquote>
+<h3 id="22">2.2 数据构建流水线：从哪里找数？</h3>
+<p>高质量的<strong>行动数据（Action Data）</strong>比文本数据稀缺几个数量级。我们通常采用“三级火箭”的数据构建策略。</p>
+<h4 id="a-level-1-human-demonstration">A. Level 1: 人类示范 (Human Demonstration)</h4>
+<p>最精准，但最不可扩展。</p>
+<ul>
+<li><strong>采集工具</strong>：Chrome 插件记录 DOM 事件 + 屏幕录制。</li>
+<li><strong>数据清洗（关键步骤）</strong>：<ul>
+<li><em>去噪</em>：移除鼠标抖动、无效点击、重复滚动。</li>
+<li><em>隐私擦除</em>：自动识别并替换输入框中的 PII（个人身份信息）。</li>
+<li><em>意图回溯</em>：人类通常只做不说是为了什么。需要事后让人类（或模型）补全“我在做这一步是为了什么”。</li>
+</ul>
+</li>
+</ul>
+<h4 id="b-level-2-synthetic-data-via-teacher-model">B. Level 2: 模型合成 (Synthetic Data via Teacher Model)</h4>
+<p>利用闭源的 SOTA 模型（Teacher）生成数据来练开源小模型（Student）。</p>
+<ul>
+<li><strong>Set-of-Mark (SoM) 辅助生成</strong>：<ol>
+<li>利用 DOM 解析器在截图上给所有可交互元素打上数字标签（Tags）。</li>
+<li>将打标后的图喂给 GPT-4V/Claude-3.5。</li>
+<li>Prompt: "作为专家用户，请生成完成任务 X 的步骤，每次操作引用标签 ID。"</li>
+<li>将标签 ID 映射回真实坐标，构建 <code>(Image, Instruction) -&gt; Coordinate</code> 数据对。</li>
+</ol>
+</li>
+</ul>
+<h4 id="c-level-3-self-improvement-replay">C. Level 3: 自举与回放 (Self-Improvement &amp; Replay)</h4>
+<p>让 Agent 在沙箱环境中自由探索。</p>
+<ul>
+<li><strong>过滤机制</strong>：只有成功完成任务（通过结果校验器）的轨迹才会被加入训练集。</li>
+<li><strong>Hindsight Relabeling (事后重标注)</strong>：即使任务失败了，Agent 到达的最终状态可能对应另一个目标。例如，目标是“买苹果”，Agent 错误地买成了“香蕉”。我们可以将这条轨迹的指令重写为“买香蕉”，从而将其转化为一条成功的训练样本。</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">[数据合成流水线 Synthetic Pipeline]</span>
+
+<span class="na">RAW WEBPAGE  --&gt;  [DOM Parser]  --&gt;  ANNOTATED SCREENSHOT (SoM)</span>
+<span class="w">                                          </span><span class="na">|</span>
+<span class="w">                                          </span><span class="na">v</span>
+<span class="na">INSTRUCTION  ---------------------&gt;  [TEACHER LLM] (GPT-4o)</span>
+<span class="w">                                          </span><span class="na">|</span>
+<span class="w">                                          </span><span class="na">v</span>
+<span class="w">                                   </span><span class="na">&quot;Click tag #42 (Search)&quot;</span>
+<span class="w">                                          </span><span class="na">|</span>
+<span class="w">                                          </span><span class="na">v</span>
+<span class="w">                                   </span><span class="k">[Coordinate Mapper]</span>
+<span class="w">                                          </span><span class="na">|</span>
+<span class="na">TRAINING SAMPLE</span><span class="o">:</span><span class="w"> </span><span class="s">&lt;Image, &quot;Click Search&quot;&gt; -&gt; &lt;Action: Click(256, 42)&gt;</span>
+</code></pre></div>
+
+<h3 id="23">2.3 学习范式：从模仿到超越</h3>
+<h4 id="231-sft-bc">2.3.1 监督微调 (SFT) / 行为克隆 (BC)</h4>
+<p>这是基石。将历史轨迹扁平化为 Context，预测 Next Action。</p>
+<ul>
+<li><strong>多模态输入处理</strong>：<ul>
+<li>对于 GUI：通常拼接 <code>User Instruction</code> + <code>History Actions (Text)</code> + <code>Current Screenshot (Image)</code>。</li>
+<li>对于车载：拼接 <code>Audio Transcript</code> + <code>Cabin State (JSON)</code>。</li>
+</ul>
+</li>
+<li><strong>思维链微调 (CoT SFT)</strong>：<ul>
+<li>不直接预测动作 <code>Click(x,y)</code>。</li>
+<li>预测 <code>Thought: "I need to find the search bar first, it is usually at the top." -&gt; Action: Click(x,y)</code>。</li>
+<li><em>优势</em>：提高模型的可解释性和鲁棒性。</li>
+</ul>
+</li>
+</ul>
+<h4 id="232-dpo-ppo">2.3.2 偏好学习 (DPO / PPO)</h4>
+<p>SFT 只能教模型“像人一样做”，DPO 教模型“什么是好的操作”。</p>
+<ul>
+<li><strong>GUI 场景的 DPO 数据对构建</strong>：<ul>
+<li>$y_{win}$：成功完成任务且步数最少的轨迹。</li>
+<li>$y_{lose}$：<ul>
+<li>任务失败的轨迹。</li>
+<li>任务成功但绕了弯路的轨迹。</li>
+<li><strong>幻觉轨迹</strong>（最重要）：模型点击了空白处或不可交互元素。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>为何 DPO 优于 PPO？</strong><ul>
+<li>GUI 环境奖励稀疏（只有最后一步知道成败），PPO 很难从稀疏奖励中从头训练 Critic。DPO 直接利用轨迹对比，更加数据高效且训练稳定。</li>
+</ul>
+</li>
+</ul>
+<h4 id="233-offline-rl">2.3.3 离线强化学习 (Offline RL) —— 车载与家居的必选</h4>
+<p>在车载和智能家居场，<strong>在线探索（Online Exploration）是不可接受的</strong>。你不能让 AI 在真车上试错来学习如何开空调。</p>
+<ul>
+<li><strong>Conservative Q-Learning (CQL)</strong>：<ul>
+<li>利用历史日志（Logs）训练。</li>
+<li><strong>保守性约束</strong>：如果模型生成的动作在历史数据中未见过，强行压低其 Q 值。</li>
+<li><em>应用</em>：从现有的人类驾驶员语音交互日志中学习策略，确保 Agent 不会执行激进的未授权操作。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb 10.2</strong>：<strong>警惕“分布偏移”（Distribution Shift）。</strong>
+SFT 训练的模型在测试时，一旦产生微小误差（例如下拉菜单没点开），进入了一个训练集中从未见过的“中间状态”，模型往往会崩溃（乱点或死循环）。
+<strong>对策</strong>：在训练数据中人为加入<strong>扰动（Perturbation）</strong>，或者加入从错误状态<strong>恢复（Recovery）</strong>的示范数据。</p>
+</blockquote>
+<h3 id="24">2.4 视觉编码器的选择与微调</h3>
+<p>通用 MLLM 的视觉编码器（如 CLIP-ViT）通常是冻结的（Frozen）但在 GUI Agent 中，是否解冻是一个关键决策。</p>
+<ul>
+<li><strong>方案 A：冻结 ViT + 训练 Projector/LLM</strong>。<ul>
+<li>优点：保留通用语义，训练快。</li>
+<li>缺点：对细粒度 UI 元素（小图标、文字）的感知能力很难提升。</li>
+</ul>
+</li>
+<li><strong>方案 B：解冻 ViT (Full Fine-tuning)</strong>。<ul>
+<li>优点：显著提升 Grounding 精度。</li>
+<li>缺点：不仅昂贵，而且容易发生<strong>灾难性遗忘</strong>（Catastrophic Forgetting），导致模型不再认识通用的物体（如分不清猫和狗，虽然这对 GUI 影响不大）。</li>
+</ul>
+</li>
+<li><strong>折中方案</strong>：使用 <strong>Fovea（凹点）机制</strong>。将高分辨率屏幕切片（Crops）输入模型，保留局部细节，同时输入一张低分辨率全图保持全局上下文。</li>
+</ul>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<ul>
+<li><strong>数据是核心壁垒</strong>：通过 Teacher Model + DOM 标注生成的合成数据是当前提升 GUI Agent 性能的最有效手段。</li>
+<li><strong>目标解耦</strong>：Grounding（点得准）和 Planning（想得对）可以分开训练或通过多任务学习（Multi-task Learning）联合优化。</li>
+<li><strong>安全性优先</strong>：在物理世界（车/家）严格使用离线 RL 或行为克隆，在数字世界（GUI）可以使用受限的在线探索。</li>
+<li><strong>CoT 至关重要</strong>：强制模型输出 <code>Thought</code> -&gt; <code>Action</code> 能够显著减少幻觉操作，并为错误分析提供依据。</li>
+</ul>
+<hr />
+<h2 id="4">4. 练习题</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>Q1. 坐标表示法</strong>
+在训练 MLLM 输出点击位置时，有两种常见的坐标表示法：
+A. 归一化浮点数 <code>[0.25, 0.5]</code>
+B. 离散 Token <code>&lt;bin_250&gt; &lt;bin_500&gt;</code> (假设 bin=1000)
+哪一种在基于 Transformer 的模型中通常表现更好？为什么？
+<em>Hint: Tokenizer 如何处理数字和小数点？LLM 擅长回归还是分类？</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案：B. 离散 Token</strong></p>
+<ol>
+<li><strong>Tokenizer 问题</strong>：标准的 Tokenizer（如 BPE）通常会将浮点数切分得很碎（如 <code>0</code>, <code>.</code>, <code>2</code>, <code>5</code>），破坏了数值的整体语义。</li>
+<li><strong>建模性质</strong>：LLM 本上是基于分类任务（预测下一个 Token 的概率）训练的。将坐标预测转化为 1000 类的分类问题，比直接回归浮点数更容易收敛，且能更好地表示多峰分布（例如：由于不确定性，模型认为可能在左边或右边，离散分布可以同时给两边高概率，而回归会输出中间的平均值，落在无效区域）。</li>
+</ol>
+</details>
+<p><strong>Q2. 行为克隆的局限</strong>
+你使用 1000 条完美的人类操作轨迹训练了一个 Web Agent。在测试时，任务是“购买 iPhone”。Agent 第一步点击了“搜索框”，但由于网速慢，搜索建议没有立刻弹出来。人类此时会等待，但你的 Agent 却直接点击了屏幕下方的空白处。这是为什么？
+<em>Hint: 训练数据里包含了“等待”吗？</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：
+这是<strong>因果混淆（Causal Confusion）</strong>和<strong>惯性预测</strong>的结果。</p>
+<ol>
+<li><strong>数据偏差</strong>：在训练数据（人类操作）中，点击搜索框，下一步通常紧接着就是点击搜索建议（因为人类录制时网速可能正常）。</li>
+<li><strong>状态缺失</strong>：Agent 没学会“只有当搜索建议出现（视觉特征）时，才能点击”这个条件逻辑。它只是记住了动作序列 <code>Click Search -&gt; Click Suggestion</code>。</li>
+<li><strong>对策</strong>：需要在训练数据中加入包含“Loading 状态”的样本，并标注动作为 <code>Wait</code> 或 <code>NoOp</code>。</li>
+</ol>
+</details>
+<p><strong>Q3. Set-of-Mark (SoM)</strong>
+简述 Set-of-Mark (SoM) 技术如何降低 MLLM 在 GUI 任务上的 Grounding 难度？
+<em>Hint: 让模型做“选择题”还是“填空题”？</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：
+SoM 将“预测像素坐标”（回归问题/填空题）转化为了“预测元素 ID”（分类问题/选择题）。</p>
+<ol>
+<li><strong>降低搜索空间</strong>：屏幕上有几百万个像素，但只有几十个可交互元素。SoM 预先检测出这些元素并打上标签。</li>
+<li><strong>利用 OCR 能力</strong>：MLLM 对图像上的文字/数字标签常敏感。识别图像上的数字 "42" 比估算该位置的 <code>(x,y)</code> 要容易得多。</li>
+<li><strong>解耦</strong>：将定位问题部分转移给了外部的 Object Detector 或 DOM Parser，减轻了 MLLM 的视觉负担。</li>
+</ol>
+</details>
+<h3 id="_2">挑战题</h3>
+<p><strong>Q4. 偏好数据构造 (DPO)</strong>
+你需要为“取消订单”这一任务构建 DPO 数据。</p>
+<ul>
+<li>轨迹 A（Win）：点击“我的订单” -&gt; 点击“详情” -&gt; 点击“取消” -&gt; 确认。</li>
+<li>轨迹 B（Lose）：点击“我的订单” -&gt; 点击“取消”（在外层列表直接点） -&gt; 确认。
+虽然轨迹 B 步数更少，但出于业务规则（防止误操作），产品经理希望用户进入详情页再取消。
+请问：如果只根据“步数最少”来自动生成偏好数据，会发生什么后果？应该如何修正 Reward Model？
+<em>Hint: 对齐不仅仅是对齐效率，更是对齐人类意图/规范。</em></li>
+</ul>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：
+<strong>后果</strong>：如果只优化效率（步数），模型会通过 DPO 学习到“捷径”（Shortcut），即便这个捷径是业务上不鼓励甚至被视为 UI Bug 的路径。这会导致 Agent 变得激进且不符合规范。</p>
+<p><strong>修正策略</strong>：</p>
+<ol>
+<li><strong>基于规则的 Reward</strong>：不能只看 <code>Success</code> 和 <code>Step_Count</code>。需要引入 <code>Compliance_Check</code>（合规性检查）。例如，定义约束：<code>Must_Visit(Order_Detail_Page)</code>。</li>
+<li><strong>轨迹重标注</strong>：将轨迹 B 标记为 $y_{lose}$ 或权重降低，将轨迹 A 标记为 $y_{win}$。</li>
+<li><strong>原理</strong>：对齐的目标是 Alignment with Human Values/Norms，而不仅仅是 Efficiency。</li>
+</ol>
+</details>
+<p><strong>Q5. 幻觉与安全 (Safety)</strong>
+在车载语音控制中，用户说：“我有点热”。
+模型 A 输出动作：<code>Set_Temperature(18°C)</code>
+模型 B 输出动作：<code>Open_Sunroof(100%)</code>
+两者在某种语义上都能解决“热”的问题。但在高速公路上，模型 B 是极度危险的。
+请设计一种<strong>离线训练</strong>策略，确保模型在未知车速或高速状态下，绝不生成模型 B 这种高风险动作，即使它没在当前 Context 中明确看到车速信息。
+<em>Hint: 保守策略与先验知识。</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：
+<strong>策略：带有风险约束的离线 RL (Risk-Constrained Offline RL) 或 加权的 BC。</strong></p>
+<ol>
+<li><strong>Action Masking / Safety Shield（推理时/训练时）</strong>：构建一个基于规则的安全层。定义 <code>High_Risk_Actions = [Open_Sunroof, Open_Trunk, Windows_Down]</code>。如果 <code>Speed &gt; 60km/h</code> (即使是隐含状态)，这些动作的 Logit 强制设为负无穷。</li>
+<li><strong>加权行为克隆 (Weighted BC)</strong>：在训练数据中，对于所有涉及高风险动作的样本，只有在明确的低速场景下才保留。如果场景模糊，丢弃该样本。</li>
+<li><strong>负偏好学习 (Safety DPO)</strong>：构造样本对：<ul>
+<li>Prompt: "我有点热 (Implicit High Speed Context)"</li>
+<li>Win: <code>Set_AC(Low)</code></li>
+<li>Lose: <code>Open_Sunroof()</code>
+强迫模型学习到：在不确定环境下，首选软性调节（空调），非物理状态改变（天窗）。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>Q6. 开放思考：视觉与 DOM 的冲突</strong>
+当 DOM 树的信息（Accessibility Tree）与视觉信息（Screenshot）不一致时（例如：DOM 里有一个按钮是 <code>visible: true</code>，但实际上被另一个透明的 <code>div</code> 遮挡了，或者 CSS 渲染出错导致它在屏幕外），MLLM 应该信谁？如何设计训练数据让模型学会处理这种冲突？
+<em>Hint: 人类是看图操作的，还是看代码操作的？</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：
+<strong>原则：视觉优先（Vision First），DOM 辅助。</strong> 人类用户是基于视觉反馈操作的，因此 Agent 的行为应以视觉为准。</p>
+<p><strong>训练策略</strong>：</p>
+<ol>
+<li><strong>构造冲突样本</strong>：人工生成一些“陷阱网页”，其中 DOM 包含隐藏元素，或者元素被遮挡。</li>
+<li><strong>视觉验证任务</strong>：训练一个辅助头（Auxiliary Head）或单独的任务，输入 <code>(Element_Crop, Element_Metadata)</code>，输出 <code>Is_Clickable</code> 或 <code>Is_Occluded</code>。</li>
+<li><strong>多模态融合</strong>：在模型输入中，如果 DOM 文本提示“提交按钮”，但视觉上该位置是灰色的（Disable），训练模型输出 <code>Wait</code> 或 <code>Report_Error</code>，而不是强行点击坐标。</li>
+</ol>
+</details>
+<p><strong>Q7. 开放思考：多步规划的“遗忘”问题</strong>
+在长达 20 步的复杂 GUI 任务中，基于 Transformer 的 Agent 往往在第 15 步左右“忘记”了最开始用户说的某个约束条件（例如“只要价格低于 50 的”）。除了无限增加 Context Window，还有什么架构上的改进方法？
+<em>Hint: 记忆模块。</em></p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>答案</strong>：</p>
+<ol>
+<li><strong>显式状态暂存器 (Explicit Scratchpad/Memory)</strong>：<ul>
+<li>在每一轮对话的 System Prompt 或 Context 开头，维护一个<strong>动态更新的 State JSON</strong>。</li>
+<li>例如：<code>Current_Constraint: {"price_max": 50, "color": "red"}</code>。</li>
+<li>模型每一步不仅输出动作，还要输出 <code>Update_Memory</code> 操作来刷新这个 JSON。</li>
+</ul>
+</li>
+<li><strong>分层规划 (Hierarchical Planning)</strong>：<ul>
+<li><strong>Planner</strong>：负责看长 Context，生成子任务列表（1. 搜索，2. 筛选价格&lt;50，3. 结账）。</li>
+<li><strong>Executor</strong>：只看当前子任务和当前屏幕，执行具体点击。</li>
+<li>Executor 每一小步执行完，Planner 重新检查约束是否满足。</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="5-gotchas">5. 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>坐标系灾难 (Coordinate System Hell)</strong></p>
+<ul>
+<li><em>现象</em>：训练时数据是 1080p 的，测试时换了个 720p 的屏幕，或者浏览器有顶部状态栏导致 <code>y</code> 轴偏移。模型点击全部偏下。</li>
+<li><em>对策</em>：始终使用<strong>归一化坐标</strong> (0.0 - 1.0)。并且在推理时，必须准确获取当前 Viewport 的实际分辨率进行反归一化。注意“屏幕坐标”与“浏览器内容区坐标”的区别。</li>
+</ul>
+</li>
+<li>
+<p><strong>过拟合 DOM 结构 (DOM Overfitting)</strong></p>
+<ul>
+<li><em>现象</em>：模型记住了特定网站（如 Amazon）的 DOM 结构特征。一旦网站改版（class name 变了，div 层级变了）模型直接失效。</li>
+<li><em>对策</em>：<strong>数据增强</strong>。在训练时，随机对 HTML 进行扰动（Shuffle 属性顺序、随机修改无关的 class name、插入无意义的空 div），强迫模型依赖语义和视觉，而不是代码特征。</li>
+</ul>
+</li>
+<li>
+<p><strong>OCR 误差传播 (OCR Error Propagation)</strong></p>
+<ul>
+<li><em>现象</em>：Set-of-Mark 依赖外部 OCR/检测器。如果 OCR 把“Save”识别成了“Sove”，MLLM 可能就拒绝点击它，因为它在找“Save”。</li>
+<li><em>对策</em>：在训练数据中加入 <strong>OCR 噪声</strong>。训练模型具备一定的拼写容错能力（Fuzzy Match），或者训练模型结合图标形状和位置来综合判断，不要只看文字。</li>
+</ul>
+</li>
+<li>
+<p><strong>测试集泄露 (Test Set Leakage)</strong></p>
+<ul>
+<li><em>现象</em>：你在 WebArena 或 Mind2Web 上测试，发现分数出奇的高。</li>
+<li><em>原因</em>：你使用的基座模型（如 Llama-3）在预训练阶段可能已经“看”过这些公开数据集的网页截图或代码了。</li>
+<li><em>对策</em>：必须在<strong>动态变化</strong>的实环境或私有环境中进行评估。或者修改测试网站的 UI 样式（换肤）后再测。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</a><a href="chapter11.html" class="nav-link next">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

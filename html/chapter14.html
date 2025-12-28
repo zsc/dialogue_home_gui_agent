@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">以对话控制车载/智能家居设备与对话驱动 GUI Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：问题定义与交互范式</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：传统方法回顾：从规则到端到端（得失）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：与 MLLM 结合：对话系统组件重构与多模态上下文</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：车载对话控制：能力栈、约束与落地架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：智能家居对话控制：协议生态、权限模型与本地化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：GUI Agent 前史：RPA、可访问性树与 DOM 自动化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：基于 MLLM 的 GUI Agent：总体架构（Observe–Plan–Act 闭环）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13: 数据集速查表 (Appendix A)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-14-toolchains-frameworks">Chapter 14: 工具链与开源框架清单 (Toolchains &amp; Frameworks)</h1>
+<h2 id="141">14.1 开篇段落</h2>
+<p>构建一个“对话驱动的行动者（Conversational Agent）”远比单纯调用一个 LLM API 复杂。它是一个包含<strong>感知（Perception）、决策（Cognition）、执行（Action）与环境（Environment）</strong>的复杂系统工程。在学术界，我们关注准确率；在工业界（车载/家居），我们关注延迟（Latency）、鲁棒性（Robustness）和安全性（Safety）。</p>
+<p>本章将这个庞大的技术栈拆解为五个层级：</p>
+<ol>
+<li><strong>执行层（Effectors）</strong>：如何无缝控制 Web、Android、OS 和 IoT 设备。</li>
+<li><strong>感知层（Sensors）</strong>：如何高效获取 DOM、A11y Tree 和屏幕像素。</li>
+<li><strong>编排层（Orchestration）</strong>：如何管理 Observe-Plan-Act 循环与记忆。</li>
+<li><strong>模型服务层（Serving）</strong>：云端高吞吐与端侧（车载）低延迟的推理引擎。</li>
+<li><strong>基础设施与数据（Ops &amp; Data）</strong>：沙箱环境、标注工具与链路追踪。</li>
+</ol>
+<p><strong>学习目标</strong>：</p>
+<ol>
+<li>能够为特定场景（如车机 Android 或 Web 客服）选定最佳的技术栈组合。</li>
+<li>深入理解 Playwright CDP、ADB、Accessibility API 等底层控制协议。</li>
+<li>掌握构建低延迟语音交互链路（VAD + ASR + LLM + TTS）的关键工具。</li>
+<li>学会使用 LangGraph 或类似状态机框架管理复杂的 Agent 流程。</li>
+</ol>
+<hr />
+<h2 id="142-agent">14.2 执行层：Agent 的“手”</h2>
+<p>这是 Agent 与数字世界交互的接触面。选择工具的核心标准是：<strong>控制粒度</strong>与<strong>响应速度</strong>。</p>
+<h3 id="1421-web-selenium">14.2.1 Web 自动化：超越 Selenium</h3>
+<p>| 工具 | 核心机制 | 优势 | 劣势 | 推荐场景 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">核心机制</th>
+<th style="text-align: left;">优势</th>
+<th style="text-align: left;">劣势</th>
+<th style="text-align: left;">推荐场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Playwright</strong></td>
+<td style="text-align: left;">WebSocket / CDP</td>
+<td style="text-align: left;">全双工通信、自动等、原生支持录屏/Trace</td>
+<td style="text-align: left;">Python 异步编程门槛稍高</td>
+<td style="text-align: left;"><strong>首选</strong>，通用 Web Agent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Puppeteer</strong></td>
+<td style="text-align: left;">CDP (Chrome DevTools Protocol)</td>
+<td style="text-align: left;">Chrome 官方维护，对 Chrome 特性支持最快</td>
+<td style="text-align: left;">仅限 Node.js 生态较好，Python 版非官方</td>
+<td style="text-align: left;">Node.js 技术栈</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Selenium</strong></td>
+<td style="text-align: left;">HTTP JSON Wire Protocol</td>
+<td style="text-align: left;">兼容性无敌（含 IE），生态庞大</td>
+<td style="text-align: left;">通信开销大，处理 Shadow DOM 和异步加载极其痛苦</td>
+<td style="text-align: left;">维护旧资产，兼容性测试</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BrowserGym</strong></td>
+<td style="text-align: left;">封装了 Playwright</td>
+<td style="text-align: left;">提供了 Gym 接口 (<code>env.step(action)</code>)</td>
+<td style="text-align: left;">抽象层可能掩盖底层细节</td>
+<td style="text-align: left;">强化学习训练 / 学术评测</td>
+</tr>
+</tbody>
+</table>
+<p><strong>深度技巧：Playwright CDP</strong>
+普通的 <code>page.click()</code> 只是冰山一角。对于 Agent，我们需要通过 CDP 直接与浏览器内核对话：</p>
+<ul>
+<li><strong>获取无障碍树</strong>：<code>client.send("Accessibility.getFullAXTree")</code> —— 比解析 HTML DOM 更准确、更语义化，且 Token 消耗更少。</li>
+<li><strong>高频截图</strong>：<code>Page.captureScreenshot</code> —— 支持指定格式和压缩率，这视觉模型（如 GPT-4o, Qwen-VL）至关重要。</li>
+</ul>
+<h3 id="1422">14.2.2 移动端自动化：从通用到极致</h3>
+<p>移动端（尤其是车载 Android）的挑战在于权限隔离和性能。</p>
+<p>| 工具 | 协议/原理 | 延迟 | 推荐指数 | 备注 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">协议/原理</th>
+<th style="text-align: left;">延迟</th>
+<th style="text-align: left;">推荐指数</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Appium</strong></td>
+<td style="text-align: left;">WebDriver -&gt; UiAutomator2 Server</td>
+<td style="text-align: left;">高 (&gt;500ms)</td>
+<td style="text-align: left;">⭐⭐⭐</td>
+<td style="text-align: left;">标准化，但对于实时 Agent 太慢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Maestro</strong></td>
+<td style="text-align: left;">gRPC / IDB</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">⭐⭐⭐⭐</td>
+<td style="text-align: left;">声明式 YAML，抗 Flakiness 能力强，适合测试但不适合实时控制</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ADB Shell</strong></td>
+<td style="text-align: left;">USB / TCP 调试桥</td>
+<td style="text-align: left;">低 (&lt;100ms)</td>
+<td style="text-align: left;">⭐⭐⭐⭐⭐</td>
+<td style="text-align: left;"><strong>高性能首选</strong>。直接封装 shell 命令（<code>input</code>, <code>uiautomator</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scrcpy</strong></td>
+<td style="text-align: left;">H.264 视频流</td>
+<td style="text-align: left;">极低</td>
+<td style="text-align: left;">⭐⭐⭐⭐⭐</td>
+<td style="text-align: left;"><strong>视觉 Agent 必备</strong>。不仅是投屏，还提供极低延迟的图像帧流</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule-of-Thumb</strong>:</p>
+<ul>
+<li>如果做<strong>兼容性测试</strong>或跨 iOS/Android 开发 -&gt; 选 <strong>Appium</strong>。</li>
+<li>如果做<strong>端侧实时 Agent</strong>（如手机助手、车机控制） -&gt; 封装 <strong>ADB</strong> + <strong>Scrcpy</strong>（用于视觉获取）。</li>
+</ul>
+<h3 id="1423-iot">14.2.3 桌面与 IoT</h3>
+<ul>
+<li><strong>Windows</strong>:<ul>
+<li><strong>UIAutomation (UIA)</strong>: 微软原生 API。推荐使用 Python 库 <code>uiautomation</code> (非 <code>pywinauto</code>，前者支持更现代的 UIA 3.0)。</li>
+<li><strong>NVDA Controller Client</strong>: 利用盲人读屏器的 API 获取信息，语义极佳。</li>
+</ul>
+</li>
+<li><strong>Smart Home</strong>:<ul>
+<li><strong>Home Assistant API</strong>: 智能家居的“Linux”。Agent 不应直接连灯泡，而应连接 HA 的 WebSocket API，通过 Service Call 控制一切。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="143-agent">14.3 编排层：Agent 的“大脑回路”</h2>
+<p>传统的 Chain（链式）结构无法处理 GUI 交互中的循环（尝试-&gt;失败-&gt;重试）和分支。</p>
+<h3 id="1431">14.3.1 核心框架</h3>
+<ol>
+<li><strong>LangGraph (LangChain 生态)</strong><ul>
+<li><em>核心概念</em>: StateGraph, Nodes, Edges。</li>
+<li><em>为什么选它</em>: 它显式地定义了 Agent 的<strong>状态机</strong>。GUI Agent 本质就是一个状态机（Observe State -&gt; Decide Action -&gt; Update State）。它支持“人机协同（Human-in-the-loop）”，即在执行特定 Node 前暂停等待人工批准。</li>
+</ul>
+</li>
+<li><strong>AutoGUI / OmniParser</strong> (Microsoft 及其衍生)<ul>
+<li>专注解决 GUI 元素解析（Screen Parsing）和动作映射的专用库。</li>
+</ul>
+</li>
+<li><strong>LlamaIndex Workflows</strong><ul>
+<li>事件驱动的编排方式，适合处理以数据为中心的任务（如：Agent 需要先查阅 50 页的车主手册 RAG，再执行操作）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="1432-memory">14.3.2 记忆管理 (Memory)</h3>
+<ul>
+<li><strong>Mem0 (原 EmbedChain)</strong>: 专注于构建个性化记忆层（用户偏好、历史习惯）。</li>
+<li><strong>Zep</strong>: 专为 LLM App 设计的长期记忆存储，支持将对话历史向量化并自动摘要。</li>
+</ul>
+<hr />
+<h2 id="144-vs">14.4 模型与推理层：云端 vs 边缘</h2>
+<h3 id="1441-high-throughput">14.4.1 云端/服务器端 (High Throughput)</h3>
+<p>当你的 Agent 部署在云端控制 Web 时：</p>
+<ul>
+<li><strong>vLLM</strong>: 吞吐量之王。核心技术是 PagedAttention，显存利用率极高。支持 OpenAI 兼容 API。</li>
+<li><strong>TGI (Text Generation Inference)</strong>: HuggingFace 出品，对新模型支持极快，不仅支持量化，还支持 Grammar Constrained Decoding (这对输出 JSON 格式的动作至关重要)。</li>
+</ul>
+<h3 id="1442-low-latency-privacy">14.4.2 端侧/车机 (Low Latency &amp; Privacy)</h3>
+<p>当 Agent 运行在车机芯片（如高通 8155/8295, Orin）或家庭网关时：</p>
+<ul>
+<li><strong>llama.cpp</strong>: 万物皆可跑。通过 GGUF 格式将模型量化到 4-bit，CPU 推理速度尚可。</li>
+<li><strong>MLC LLM</strong>: 编译技术（TVM）的极致应用。能利用手机/车机的 GPU (Adreno, Mali) 进行推理，速度远超 CPU。</li>
+<li><strong>Edge-TTS</strong>: 微软 Edge 浏览器的 TTS 接口提取，免费、自然、无需 GPU。</li>
+<li><strong>Piper</strong>: 专为树莓派设计的本地 TTS，速度极快，音质可接受。</li>
+</ul>
+<hr />
+<h2 id="145-spoken-dialogue">14.5 语音交互链路 (Spoken Dialogue)</h2>
+<p>车载和家居的核心入口是语音。</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[麦克风] -&gt; [VAD] -&gt; [ASR] -&gt; [LLM Agent] -&gt; [TTS] -&gt; [扬声器]</span>
+<span class="w">             </span><span class="na">^        |           ^           |</span>
+<span class="w">             </span><span class="na">|--------+-----------+-----------|</span>
+<span class="w">                 </span><span class="na">(打断/Barge-in 检测)</span>
+</code></pre></div>
+
+<ol>
+<li><strong>VAD (语音活动检测)</strong>:<ul>
+<li><strong>Silero VAD</strong>: 行业标准，极轻量，准确判断人什么时候说完话（End of Point detection），延迟 &lt; 30ms。</li>
+</ul>
+</li>
+<li><strong>ASR (语音转文字)</strong>:<ul>
+<li><strong>FunASR</strong> (阿里达摩院): 中文识别目前开源界的 SOTA，支持流式（Streaming）识别。</li>
+<li><strong>Whisper.cpp / Faster-Whisper</strong>: 英文及多语种首选，Faster-Whisper 基于 CTranslate2，比原版快 4 倍。</li>
+</ul>
+</li>
+<li><strong>Wake Word (唤醒词)</strong>:<ul>
+<li><strong>OpenWakeWord</strong>: 轻量级唤醒词检测，可以在 CPU 上跑。</li>
+<li><strong>Porcupine</strong>: 商业软件但有免费额度，性能极佳。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="146-ops">14.6 基础设施与数据 Ops</h2>
+<h3 id="1461-sandboxing">14.6.1 沙箱环境 (Sandboxing)</h3>
+<p>Agent 可能会执行危险操作（如 <code>rm -rf</code>），<strong>严禁在宿主机直接运行</strong>。</p>
+<ul>
+<li><strong>Docker</strong>: 基础隔离。</li>
+<li><strong>E2B (Code Interpreter SDK)</strong>: 专为 AI Agent 设计的安全沙箱，支持长时间运行的 Session，适合让 Agent 写代码控制系统。</li>
+<li><strong>OSWorld Environment</strong>: 这是一个现成的、基于 QEMU 的完整桌面操作系统环境，用于评测 Desktop Agent。</li>
+</ul>
+<h3 id="1462-observability">14.6.2 可观测性 (Observability)</h3>
+<ul>
+<li><strong>LangSmith</strong>: 能够可视化 Agent 的思考链（Chain of Thought），哪一步检索错了，哪一步 JSON 解析失败了，一目了然。</li>
+<li><strong>Arize Phoenix</strong>: 开源的 LLM Trace 工具，支持本地部署（适合隐私敏感的车企）。</li>
+</ul>
+<hr />
+<h2 id="147">14.7 本章小结</h2>
+<ul>
+<li><strong>感知</strong>：Web 用 <strong>Playwright CDP</strong> 获取 A11y Tree；Android 用 <strong>Scrcpy</strong> 获取低延迟流；桌面用 <strong>UIA</strong>。</li>
+<li><strong>执行</strong>：Web 用 Playwright；Android 用 <strong>ADB Shell</strong> 封装；IoT 对接 <strong>Home Assistant</strong>。</li>
+<li><strong>思考</strong>：用 <strong>LangGraph</strong> 构建状态机，管理循环和纠错。</li>
+<li><strong>推理</strong>：车机端侧必选 <strong>llama.cpp</strong> 或 <strong>MLC</strong>；云端首选 <strong>vLLM</strong>。</li>
+<li><strong>语音</strong>：<strong>Silero VAD</strong> 是交互流畅度的关键（判断何时静音）；<strong>FunASR</strong> 是中文识别的首选。</li>
+<li><strong>安全</strong>：永远在 <strong>Docker</strong> 或 <strong>E2B</strong> 沙箱中运行 Agent。</li>
+</ul>
+<hr />
+<h2 id="148">14.8 练习题</h2>
+<h3 id="_1">基础题</h3>
+<ol>
+<li><strong>Playwright CDP 实战</strong><ul>
+<li><strong>题目</strong>: 使用 <code>playwright</code> 的 <code>client.send</code> 方法，获取当前页面的 Accessibility Tree，并过滤出所有 Role 为 "button" 的节点名称。</li>
+<li><strong>Hint</strong>: 方法名为 <code>Accessibility.getFullAXTree</code>。需要处理树状结构的递归遍历。
+<details markdown="1">
+<summary>参考答案思路</summary></li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">playwright.sync_api</span> <span class="kn">import</span> <span class="n">sync_playwright</span>
+
+<span class="k">def</span> <span class="nf">get_buttons</span><span class="p">(</span><span class="n">ax_node</span><span class="p">):</span>
+    <span class="n">buttons</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">ax_node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;role&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;button&#39;</span> <span class="ow">and</span> <span class="s1">&#39;name&#39;</span> <span class="ow">in</span> <span class="n">ax_node</span><span class="p">:</span>
+        <span class="n">buttons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ax_node</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">][</span><span class="s1">&#39;value&#39;</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s1">&#39;children&#39;</span> <span class="ow">in</span> <span class="n">ax_node</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">ax_node</span><span class="p">[</span><span class="s1">&#39;children&#39;</span><span class="p">]:</span>
+            <span class="n">buttons</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">get_buttons</span><span class="p">(</span><span class="n">child</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">buttons</span>
+
+<span class="k">with</span> <span class="n">sync_playwright</span><span class="p">()</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+    <span class="n">browser</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">chromium</span><span class="o">.</span><span class="n">launch</span><span class="p">()</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">browser</span><span class="o">.</span><span class="n">new_page</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="s2">&quot;https://www.google.com&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 建立 CDP 会话</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">new_cdp_session</span><span class="p">(</span><span class="n">page</span><span class="p">)</span>
+    <span class="n">tree</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">&quot;Accessibility.getFullAXTree&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 解析树（根节点通常在 nodes 列表中）</span>
+    <span class="c1"># 注意：实际返回结构可能因 Chrome 版本略有不同，通常是平铺节点列表或树状</span>
+    <span class="c1"># 此处仅为逻辑示意</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">get_buttons</span><span class="p">(</span><span class="n">tree</span><span class="p">[</span><span class="s1">&#39;nodes&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">browser</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>&lt;/details&gt;
+</code></pre></div>
+
+<ol start="2">
+<li><strong>ADB 快速截图与 OCR</strong><ul>
+<li><strong>题目</strong>: 编写一个 Python 函数，通过 ADB 获取 Android 屏幕截图，并使用 <code>pytesseract</code> 或 <code>PaddleOCR</code> 识别屏幕上的文字“设置”。返回该文字的坐标中心点。</li>
+<li><strong>Hint</strong>: <code>adb exec-out screencap -p &gt; screen.png</code> 比保存到手机再 pull 快得多。
+<details markdown="1">
+<summary>参考答案思路</summary></li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">subprocess</span>
+<span class="kn">from</span> <span class="nn">paddleocr</span> <span class="kn">import</span> <span class="n">PaddleOCR</span>
+
+<span class="k">def</span> <span class="nf">find_text_center</span><span class="p">(</span><span class="n">text_target</span><span class="p">):</span>
+    <span class="c1"># 1. 快速截图 (利用 exec-out 直接输出二进制流)</span>
+    <span class="c1"># 注意：Windows 下可能需要特定的流处理，Linux/Mac 可直接重定向</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;adb exec-out screencap -p &gt; screenshot.png&quot;</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># 2. OCR 识别</span>
+    <span class="n">ocr</span> <span class="o">=</span> <span class="n">PaddleOCR</span><span class="p">(</span><span class="n">use_angle_cls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;ch&quot;</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">ocr</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">&quot;screenshot.png&quot;</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># 3. 查找坐标</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">box</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">text_target</span> <span class="ow">in</span> <span class="n">txt</span><span class="p">:</span>
+            <span class="c1"># box 是四个点坐标 [[x1,y1], [x2,y2], [x3,y3], [x4,y4]]</span>
+            <span class="n">center_x</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">box</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="n">center_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">box</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">center_x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">center_y</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>&lt;/details&gt;
+</code></pre></div>
+
+<h3 id="_2">挑战题</h3>
+<ol start="3">
+<li><strong>构建 LangGraph 状态机</strong><ul>
+<li><strong>题目</strong>: 设计一个简单的 LangGraph，包含三个节点：<code>Agent</code>（生成动作）、<code>Tool</code>（执行动作）、<code>Verifier</code>（检查结果）。</li>
+<li><strong>逻辑</strong>: Agent 输出动作 -&gt; Tool 执行 -&gt; Verifier 检查页面 HTML。如果 Verifier 发现包含“Error”或任务未完成，返回给 Agent 重试；如果成功，结束。请画出 ASCII 流程图写出核心 State 定义。
+<details markdown="1">
+<summary>参考答案思路</summary></li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">Start</span><span class="o">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Agent</span><span class="w"> </span><span class="n">Node</span><span class="p">)</span><span class="w"> </span><span class="o">--</span><span class="k">Action</span><span class="o">--&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Tool</span><span class="w"> </span><span class="n">Node</span><span class="p">)</span><span class="w"> </span><span class="o">--</span><span class="k">Output</span><span class="o">--&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Verifier</span><span class="w"> </span><span class="n">Node</span><span class="p">)</span>
+<span class="w">               </span><span class="o">^</span><span class="w">                                                 </span><span class="o">|</span>
+<span class="w">               </span><span class="o">|</span><span class="n">_________________Retry</span><span class="w"> </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="n">fail</span><span class="p">)</span><span class="n">_________________</span><span class="o">|</span>
+<span class="w">                                                                 </span><span class="o">|</span>
+<span class="w">                                                              </span><span class="p">(</span><span class="k">End</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="err">```</span><span class="n">python</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span> <span class="nn">operator</span>
+
+<span class="k">class</span> <span class="nc">AgentState</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">]</span>
+    <span class="n">screenshot_path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># &#39;processing&#39;, &#39;success&#39;, &#39;failed&#39;</span>
+    <span class="n">retry_count</span><span class="p">:</span> <span class="nb">int</span>
+
+<span class="c1"># 逻辑流程：</span>
+<span class="c1"># 1. AgentNode: 根据 messages 和 screenshot 生成 tool_call</span>
+<span class="c1"># 2. ToolNode: 执行 tool_call，返回执行结果，更新 messages</span>
+<span class="c1"># 3. VerifierNode: 检查当前状态，如果 status=&#39;failed&#39; 且 retry_count &lt; 3，</span>
+<span class="c1">#    添加一条 &quot;Please retry, error was...&quot; 消息，指回 AgentNode。</span>
+<span class="err">```</span>
+<span class="o">&lt;/</span><span class="n">details</span><span class="o">&gt;</span>
+</code></pre></div>
+
+<ol start="4">
+<li>
+<p><strong>端到端延迟排查</strong></p>
+<ul>
+<li><strong>题目</strong>: 你的车载语音助手从说完话到执行动作需要 3 秒。你怀疑是 LLM 首字生成慢。请设计一个基于 Python <code>time.time()</code> 的埋点方案，分别记录：VAD 结束时刻、ASR 文本产出时刻、LLM 收到请求时刻、LLM 输出第一个 Token 时刻、TTS 开始播放时刻。如何通过这些数据证实你的猜想？
+<details markdown="1">
+<summary>参考答案思路</summary></li>
+</ul>
+<p><strong>埋点方案</strong>：</p>
+<ol>
+<li><code>t0</code>: VAD detect silence (用户说完)。</li>
+<li><code>t1</code>: ASR final result returned (转写完成)。<ul>
+<li><code>Lat_ASR = t1 - t0</code></li>
+</ul>
+</li>
+<li><code>t2</code>: Prompt assembled &amp; sent to LLM API (网络传输/预处理)。</li>
+<li><code>t3</code>: LLM yield first token (TTFT - Time To First Token)。<ul>
+<li><code>Lat_LLM_Pre = t3 - t2</code> (推理延迟)</li>
+</ul>
+</li>
+<li><code>t4</code>: Action parsed from LLM stream (完整指令解析完成)。<ul>
+<li><code>Lat_Generation = t4 - t3</code> (生成速度)</li>
+</ul>
+</li>
+</ol>
+<p><strong>分析</strong>：</p>
+<ul>
+<li>如果 <code>Lat_LLM_Pre</code> 很大 (&gt;1s)，说明模型加载慢或 Prompt 过长（Prefill 慢）。</li>
+<li>如果 <code>Lat_ASR</code> 很大，说明需要换流式 ASR。</li>
+<li>优化：在 <code>t3</code> 时刻如果检测到意图确定，可以并行预加载某些 GUI 资源。
+</details></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="149-gotchas">14.9 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>坐标漂移 (Coordinate Drift)</strong></p>
+<ul>
+<li><strong>现象</strong>: LLM 在 1920x1080 的截图上规划坐标，但 Selenium/Playwright 在默认的 Viewport (通常是 800x600 或 1280x720) 执行。</li>
+<li><strong>解决</strong>: 始终显式设置 Viewport Size。在 Prompt 中明确告知 LLM 当前的屏幕分辨率。最好使用归一化坐标 (0.0 - 1.0)。</li>
+</ul>
+</li>
+<li>
+<p><strong>Shadow DOM 隐身术</strong></p>
+<ul>
+<li><strong>现象</strong>: Playwright 的选择器死活找不到元素，但肉眼看得到。</li>
+<li><strong>原因</strong>: 元素在 Shadow DOM 内部（常见于 Web Components）。</li>
+<li><strong>解决</strong>: Playwright 默认支持穿透 Shadow DOM，但如果使用了自定的 XPath 可能失效。<strong>尽量使用 CSS Selector</strong>，或者使用 Playwright 的 <code>get_by_role</code> 定位策略。</li>
+</ul>
+</li>
+<li>
+<p><strong>LLM 的“JSON 语法错误”</strong></p>
+<ul>
+<li><strong>现象</strong>: Agent 运行两小时后，突然因为 LLM 输出了一个少逗号的 JSON 而崩溃。</li>
+<li><strong>解决</strong>:<ul>
+<li><strong>不要信任 LLM</strong>：使用 <code>dirtyjson</code> 或 <code>json_repair</code> 库来解析，而不是标准的 <code>json.loads</code>。</li>
+<li><strong>强制约束</strong>：使用 TGI/vLLM 的 Grammar/Schema 功能，或 OpenAI 的 <code>response_format={"type": "json_object"}</code>，从模型底层禁止输出非法 JSON。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>死循环 (The Doom Loop)</strong></p>
+<ul>
+<li><strong>现象</strong>: Agent 点击了“提交”，页面报错，Agent 再次点击“提交”，页面报错……无限循环，烧干 Token 预算。</li>
+<li><strong>解决</strong>:<ul>
+<li><strong>记忆去重</strong>：如果连续两步生成的动作完全相同（且页面状态指纹没变），强制触发“反思（Reflection）”机制或停止。</li>
+<li><strong>最大步数</strong>：设置 Hard Limit（如最多 15 步），防止无限空转。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>车载环境的噪声</strong></p>
+<ul>
+<li><strong>现象</strong>: 实验室里语音控制很完美，车子一开上高速就“耳聋”。</li>
+<li><strong>解决</strong>: 这是一个硬件+软件问题。软件上，<strong>必须</strong>在 ASR 前端加入基于波束成形（Beamforming）的增强和回声消除（AEC）。不要试图仅靠 ASR 模型解决强噪问题，前端信号处理不可或缺。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← Chapter 13: 数据集速查表 (Appendix A)</a><a href="CLAUDE.html" class="nav-link next">Untitled →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

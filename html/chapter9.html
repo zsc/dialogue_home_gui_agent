@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">以对话控制车载/智能家居设备与对话驱动 GUI Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：问题定义与交互范式</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：传统方法回顾：从规则到端到端（得失）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：与 MLLM 结合：对话系统组件重构与多模态上下文</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：车载对话控制：能力栈、约束与落地架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：智能家居对话控制：协议生态、权限模型与本地化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：GUI Agent 前史：RPA、可访问性树与 DOM 自动化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：基于 MLLM 的 GUI Agent：总体架构（Observe–Plan–Act 闭环）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13: 数据集速查表 (Appendix A)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-9-mllm-gui-agent">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在解决了“看见并定位”（Grounding）的问题后，我们来到了 GUI Agent 最核心的控制中枢。如果说多模态理解是 Agent 的“眼睛”，那么本章探讨的规划、记忆与执行机制则是它的“大脑”与“四肢”。</p>
+<p>一个能够完成真实世界任务的 Agent，绝不仅仅是一个“下一步预测器”。它必须具备<strong>长程规划能力</strong>以拆解复杂任务，拥有<strong>记忆机制</strong>以处理多页面的状态流转，掌握<strong>鲁棒的执行策略</strong>以应对网络延迟与动态渲染，最重要的是，它需要具备<strong>反思与自我纠</strong>的能力——当页面报错或操作无效时，不是呆滞地重复，而是像人类一样寻找替代方案。本章将深入探讨 Observe-Plan-Act 闭环中的核心算法与工程实践。</p>
+<hr />
+<h2 id="2">2. 规划：从“下一步点哪”到“全局策略”</h2>
+<p>在 GUI 场景中，任务的复杂度往往呈非线性增长。简单的“点击搜索”只需单步决策，而“订一张下周去北京且价格最低的机票并报销”则涉及搜索、筛选、比价、填表、支付、截图保存等一些列具有强依赖关系的操作。</p>
+<h3 id="21">2.1 规划架构：分层与模块化</h3>
+<p>为了解决长程任务中的“迷失”问题（Lost in the Middle），工程上通常放弃单体的大模型端到端控制，转而采用<strong>分层规划（Hierarchical Planning）</strong>架构。</p>
+<ul>
+<li><strong>Meta-Planner（元规划器 / 策略层）</strong><ul>
+<li><strong>职责</strong>：负责任务拆解与状态管理。它不关心具体的按钮坐标，只关心业务逻辑。</li>
+<li><strong>输入</strong>：用户指令、当前任务度摘要。</li>
+<li><strong>输出</strong>：自然语言描述的子任务队列（Sub-goal Queue）。</li>
+<li><em>示例</em>：<code>["登录系统", "导航到报销页面", "新建申请单", "上传发票", "提交审核"]</code>。</li>
+</ul>
+</li>
+<li><strong>Action-Planner（动作规划器 / 执行层）</strong><ul>
+<li><strong>职责</strong>：将当前的子任务转化为具体的 UI 动作序列。它负责与当前页面的 DOM/截图打交道。</li>
+<li><strong>输入</strong>：当前子任务（如“新建申请单”）、当前屏幕截图、DOM 树。</li>
+<li><strong>输出</strong>：原子动作或代码片段（如 <code>click('#create-btn')</code>）。</li>
+</ul>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="c">User Instruction: &quot;Download all invoices from last month and email them to Finance</span><span class="nt">.</span><span class="c">&quot;</span>
+<span class="c">       |</span>
+<span class="c">       v</span>
+<span class="nb">+-----------------------+</span>
+<span class="c">|  Meta</span><span class="nb">-</span><span class="c">Planner (LLM)   | </span><span class="nv">&lt;</span><span class="nb">---</span><span class="c"> (Long</span><span class="nb">-</span><span class="c">term Memory &amp; Rules)</span>
+<span class="nb">+-----------------------+</span>
+<span class="c">       |</span>
+<span class="c">       | Generates Plan: </span><span class="k">[</span><span class="c">Login</span><span class="nt">,</span><span class="c"> Filter Date</span><span class="nt">,</span><span class="c"> Download Loop</span><span class="nt">,</span><span class="c"> Open Email</span><span class="nt">,</span><span class="c"> Attach</span><span class="nt">,</span><span class="c"> Send</span><span class="k">]</span>
+<span class="c">       v</span>
+<span class="nb">+-----------------------+</span><span class="c">       </span><span class="nb">+-------------------------+</span>
+<span class="c">|   Sub</span><span class="nb">-</span><span class="c">goal Dispatcher | </span><span class="nb">----</span><span class="nv">&gt;</span><span class="c"> | Action</span><span class="nb">-</span><span class="c">Planner (MLLM)   |</span>
+<span class="nb">+-----------------------+</span><span class="c">       </span><span class="nb">+-------------------------+</span>
+<span class="c">       ^                                  |</span>
+<span class="c">       | Update Status (Done/Fail)        | Generates Actions</span>
+<span class="c">       |                                  v</span>
+<span class="nb">+-----------------------+</span><span class="c">       </span><span class="nb">+-------------------------+</span>
+<span class="c">|   State Tracker       | </span><span class="nv">&lt;</span><span class="nb">----</span><span class="c"> | Environment (Browser/OS)|</span>
+<span class="nb">+-----------------------+</span><span class="c">       </span><span class="nb">+-------------------------+</span>
+</code></pre></div>
+
+<h3 id="22-dynamic-replanning">2.2 动态重规划（Dynamic Replanning）</h3>
+<p>传统的自动化脚本是线性的，而 Agent 是适应性的。环境的不确定性（如弹出的广告、库存不足提示、页面布局 AB 测试）要求 Agent 必须具备重规划能力。</p>
+<ul>
+<li><strong>前置条件检查（Pre-condition Check）</strong>：在执行子任务前，先判断当前页面状态是否符合预期。例如，要执行“登录”，必须先确认当前在“登录页”。</li>
+<li><strong>错误触发重规划</strong>：当 Action-Planner 连续多次失败，或者遇到无法处理的弹窗时，控制权上交回 Meta-Planner。Meta-Planner 可能会决定：“无法自动下载，改为截图保存”，从而生成新的子任务队列。</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb (规划粒度)</strong>
+<strong>“想得远，做得近”。</strong> 全局计划（Meta-Plan）应该覆盖整个任务流程，但具体的动作执行（Action-Plan）应该仅限于当前可见的屏幕范围。切忌让 Agent 一次性生成跨页面的具体点击步骤，因为页面加载后的状态几乎总是不可预测的。</p>
+</blockquote>
+<hr />
+<h2 id="3">3. 记忆机制：克服“金鱼记忆”</h2>
+<p>GUI 交互通常产生大量的 Tokens（DOM 树极大，截图也是高维数据）。受限于上下文窗口（Context Window），Agent 无法将所有历史帧都塞入 Prompt。因此，设计高效的记忆系统至关重要。</p>
+<h3 id="31">3.1 记忆分层设计</h3>
+<ol>
+<li><strong>感知记忆（Sensory Memory / Working Memory）</strong><ul>
+<li><strong>内容</strong>：<strong>当前</strong>页面的完整 DOM、A11y Tree 和高分辨率截图。</li>
+<li><strong>作用</strong>：用于 Grounding 和当前步的决策。</li>
+<li><strong>生命周期</strong>：极短，通常只保留最 1-2 帧。</li>
+</ul>
+</li>
+<li><strong>情景记忆（Episodic Memory / Trajectory History）</strong><ul>
+<li><strong>内容</strong>：过去的操作轨迹摘要。</li>
+<li><strong>格式</strong>：<code>(Step 1: Clicked "Search", Result: Page loaded; Step 2: Typed "Apple", Result: List updated)</code>。</li>
+<li><strong>压缩策略</strong>：随着步数增加，必须对早期步骤进行文本摘要，甚至丢弃 DOM 信息，只保留“做过什么”和“结果如何”的语义描述。</li>
+</ul>
+</li>
+<li><strong>语义/程序记忆（Semantic/Procedural Memory）</strong><ul>
+<li><strong>内容</strong>：RAG 检索库。包含“如何使用该网站”的手册、常见的图标含义、账号密码（需加密）、用户偏好。</li>
+<li><strong>作用</strong>：跨任务复用经验。例如，Agent 记住了“在这个 CRM 系统里，保存按钮通常在右上角的三个点菜单里”。</li>
+</ul>
+</li>
+</ol>
+<h3 id="32-state-tracking">3.2 状态追踪（State Tracking）</h3>
+<p>除了被动的记忆，Agent 还需要主动维护一个<strong>世界状态（World State）</strong>。这通常是一个结构化的 JSON 对象：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;current_app&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Gmail&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;logged_in&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;task_progress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3/5 sub-goals completed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;clipboard_content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Invoice_001.pdf&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;last_error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>每次动作执行后，Agent 不仅要根据视觉反馈更新记忆，还要显式更新这个状态对象，以保证跨应用操作的一致性。</p>
+<hr />
+<h2 id="4">4. 执行：动作原语与同步难题</h2>
+<p>有了计划和记忆，Agent 需要通过“手”来改变世界。执行层是将抽象决策转化为底层系统调用的关键。</p>
+<h3 id="41-action-space">4.1 动作空间（Action Space）的选择</h3>
+<p>动作空间的设计决定了 Agent 的上限。常见的有三种范式：</p>
+<ol>
+<li><strong>坐标动作（Coordinate-based）</strong>：<ul>
+<li><code>click(x, y)</code>。通用性最强，适用于所有 OS 和游戏，但最脆弱（分辨率一变就挂）。</li>
+</ul>
+</li>
+<li><strong>语义/元素动作（Element-based）</strong>：<ul>
+<li><code>click(element_id="submit_btn")</code>。Web Agent 的主流，依赖 DOM 解析。鲁棒性较好，但无法处理 Canvas 或远程桌面。</li>
+</ul>
+</li>
+<li><strong>代码生成（Code Generation）</strong>：<ul>
+<li>Agent 直接生成 Python/Selenium/Playwright 代码块。</li>
+<li><strong>优点</strong>：支持逻辑控制（if/loop）。例如：“遍历表格里的每一行，直到找到'张三'”。</li>
+<li><strong>风险</strong>：生成的代码可能死循环或包含危险操作。</li>
+</ul>
+</li>
+</ol>
+<h3 id="42-handling-asynchrony">4.2 最大的工程挑战：异步等待（Handling Asynchrony）</h3>
+<p>人类操作 GUI 时，会下意识地等待“转圈”结束。Agent 如果没有这个机制，会以毫秒级速度连续点击，导致任务失败。</p>
+<ul>
+<li><strong>视觉轮询（Visual Polling）</strong>：<ul>
+<li>执行动作后，Agent 启动一个轻量级视觉模型（或传统 CV 算法），以 100ms 为间隔检查屏幕变化（像素差异 Diff）。只有当屏幕静止（Settled）超过阈值时间，才认为动作完成。</li>
+</ul>
+</li>
+<li><strong>DOM 变动监听（Mutation Observer）</strong>：<ul>
+<li>在 Web 环境下，注入 JS 脚本监听 DOM 树变化。当网络请求（Network Idle）归零且 DOM 不再剧烈抖动时，通知 Agent 继续。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="5-verify-correct">5. 验证与自我纠错（Verify &amp; Correct）</h2>
+<p>这是区分“脚本”与“智能体”的分水岭。脚本在遇到错误时会崩溃，而 Agent 会尝试修复。</p>
+<h3 id="51-verification-loop">5.1 验证环路（Verification Loop）</h3>
+<p>每一次执行（Act）后，都必须跟随一次观察（Observe）和评估（Evaluate）。</p>
+<ul>
+<li><strong>隐式验证</strong>：通过对比前后两帧截图。如果截图完全一样，通常意味着点击无效（没点中或页面卡死）。</li>
+<li><strong>显式断言</strong>：Agent 在生成动作时，同时生成预期的<strong>后置条件（Post-condition）</strong>。<ul>
+<li><em>Action</em>: <code>click("登录")</code></li>
+<li><em>Expectation</em>: <code>Look for text "Welcome" or element "#user-avatar"</code></li>
+<li><em>Check</em>: 检查 Expectation 是否满足。</li>
+</ul>
+</li>
+</ul>
+<h3 id="52-correction-strategies">5.2 纠错策略（Correction Strategies）</h3>
+<p>当验证失败时，Agent 进入反思模式（Self-Reflection）：</p>
+<ol>
+<li><strong>参数微调（Parameter Tweak）</strong>：<ul>
+<li><em>场景</em>：点击没反应。</li>
+<li><em>对策</em>：可能是坐标偏差。尝试在目标区域中心向外扩散点击，或切换到基于文本的定位。</li>
+</ul>
+</li>
+<li><strong>环境重置（Environment Reset）</strong>：<ul>
+<li><em>场景</em>：页面白屏或弹出未知遮罩。</li>
+<li><em>对策</em>：刷新页面（Refresh），或点击浏览器的“后退”按钮，回到上一个已知的稳态。</li>
+</ul>
+</li>
+<li><strong>策略回退（Strategy Rollback）</strong>：<ul>
+<li><em>场景</em>：本该有的按钮不存在（如“添加到购物车”消失，可能是缺货）。</li>
+<li><em>对策</em>：修改 Meta-Plan，放弃当前路径，尝试搜索同款商品的其他链接。</li>
+</ul>
+</li>
+<li><strong>求助（Human Handoff）</strong>：<ul>
+<li><em>场景</em>：遇到验证码（CAPTCHA）或高风险确认（转账）。</li>
+<li><em>对策</em>：暂停执行，截图并弹窗询问用户。</li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">[ Plan ] -&gt; [ Act ] -&gt; [ Observe ]</span>
+<span class="w">                           </span><span class="na">|</span>
+<span class="w">                           </span><span class="na">v</span>
+<span class="w">                  </span><span class="k">[ Verification ]</span>
+<span class="w">                  </span><span class="na">/      |       \</span>
+<span class="w">            </span><span class="na">(Success)  (Fail)   (Uncertain)</span>
+<span class="w">                </span><span class="na">|        |          |</span>
+<span class="w">            </span><span class="k">[Next Step] [Reflect] [Ask User]</span>
+<span class="w">                         </span><span class="na">|</span>
+<span class="w">                 </span><span class="na">(Generate Correction)</span>
+<span class="w">                         </span><span class="na">|</span>
+<span class="w">                  </span><span class="k">[Retry / Rollback]</span>
+</code></pre></div>
+
+<hr />
+<h2 id="6">6. 多应用与跨窗口工作流</h2>
+<p>现实任务往往不局限于单一浏览器窗口。</p>
+<ul>
+<li><strong>剪贴板中转</strong>：剪贴板是 OS 级别的通用数据总线。Agent 必须具备可靠的 <code>read_clipboard()</code> 和 <code>write_clipboard()</code> 能力，并将其作为一种“不可见的模态”纳入感知。</li>
+<li><strong>焦点管理</strong>：在发送键盘指令前，必须显式调用 <code>activate_window()</code>。很多失败是因为 Agent 对着后台窗口疯狂输入。</li>
+<li><strong>文件系统</strong>：涉及上传/下载时，GUI 往往会弹出系统级的文件选择器。这是 Web Agent 的噩梦（因为 DOM 消失了）。解决方案通常是退化到基于视觉（CV）的坐标点击，或使用 OS 级别的 Accessibility API。</li>
+</ul>
+<hr />
+<h2 id="7">7. 本章小结</h2>
+<ul>
+<li><strong>分层规划</strong>：利用 Meta-Planner 处理业务逻辑，Action-Planner 处理 UI 交互，解耦复杂性。</li>
+<li><strong>记忆压缩</strong>：区分瞬时的感知记忆和长期的情景记忆，历史轨迹进行语义摘要以节省 Token。</li>
+<li><strong>执行鲁棒性</strong>：动作不仅仅是点击，还包括“等待”和“确认”。解决 UI 异步加载是工程稳定性的关键。</li>
+<li><strong>自我纠错</strong>：建立 Observe-Expect-Verify-Correct 闭环，允许 Agent 在失败中学习和恢复。</li>
+<li><strong>状态一致性</strong>：跨应用操作时，显式追踪剪贴板、焦点和文件状态。</li>
+</ul>
+<hr />
+<h2 id="8">8. 练习题</h2>
+<h3 id="50">基础题 (50%)</h3>
+<p><strong>Q1. 动作与规划分离</strong>
+为什么建议将“业务规划”和“UI 动作执行”分开成两个模块（或两次 LLM 调用），而不是让一个 LLM 一次性生成所有步骤？</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：考虑上下文窗口限制、误差累积以及 UI 的动态性。</li>
+<li><strong>参考答案</strong>：<ol>
+<li><strong>容错性</strong>：如果一次性生成所有步骤，一旦中间某一步 UI 变化（如弹出广告），后续所有步骤都会失效。分步执行允许每一步都基于最新状态调整。</li>
+<li><strong>上下文长度</strong>：具体的 DOM/截图信息量巨大，无法一次性塞入整个任务流程的观测数据。分层允许 High-level Planner 只看摘要，Low-level Planner 只看当前页。</li>
+<li><strong>专注度</strong>：分离后，High-level 专注逻辑（买票还是订房），Low-level 专注操作（点这个坐标还是那个图标），减少了模型顾此失彼的概率。</li>
+</ol>
+</li>
+</ul>
+</details>
+<p><strong>Q2. 异步等待实现</strong>
+编写一段伪代码，描述一个鲁棒的 <code>click_and_wait</code> 函数。要求包含动作执行、等待条件以及超时处理。</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：不要只用 <code>sleep</code>。考虑 Snapshot 比较或 DOM 监听。</li>
+<li><strong>参考答案</strong>：</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">click_and_wait</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5000</span><span class="p">):</span>
+    <span class="c1"># 1. 记录初始状态</span>
+    <span class="n">start_dom_hash</span> <span class="o">=</span> <span class="n">get_dom_hash</span><span class="p">()</span>
+    <span class="n">start_screenshot</span> <span class="o">=</span> <span class="n">take_screenshot</span><span class="p">()</span>
+
+    <span class="c1"># 2. 执行动作</span>
+    <span class="n">perform_click</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+
+    <span class="c1"># 3. 循环检查稳定性</span>
+    <span class="n">elapsed</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">elapsed</span> <span class="o">&lt;</span> <span class="n">timeout</span><span class="p">:</span>
+        <span class="n">current_dom_hash</span> <span class="o">=</span> <span class="n">get_dom_hash</span><span class="p">()</span>
+        <span class="c1"># 如果 DOM 变了且最近 500ms 没再变（Settled）</span>
+        <span class="k">if</span> <span class="n">current_dom_hash</span> <span class="o">!=</span> <span class="n">start_dom_hash</span> <span class="ow">and</span> <span class="n">is_network_idle</span><span class="p">():</span>
+            <span class="k">return</span> <span class="s2">&quot;Success: Page Updated&quot;</span>
+        <span class="n">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+        <span class="n">elapsed</span> <span class="o">+=</span> <span class="mi">100</span>
+
+    <span class="c1"># 4. 超时处理（可能点击没反应，或者页面本身就不该变）</span>
+    <span class="k">return</span> <span class="s2">&quot;Warning: Timeout with no visual change&quot;</span>
+</code></pre></div>
+
+</details>
+<p><strong>Q3. 记忆摘要</strong>
+Agent 已经操作了 20 步。请设计一个策略，如何构建 Prompt 传给 LLM，既能让它知道之前的操作历史，又不至于撑爆 Token 上下文？</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：最近的步骤需要详细，久远的步骤只需要意图。</li>
+<li>
+<p><strong>参考答案</strong>：
+    采用<strong>滑动窗口 + 语义摘要</strong>策略：</p>
+<ol>
+<li><strong>最近 3 步</strong>：保留完整信息（Action + 简化的 Observation + 结果反馈）。</li>
+<li><strong>第 4-20 步</strong>：将其缩为自然语言描述。例如："Steps 4-10: Successfully logged in and navigated to the settings page."</li>
+<li><strong>初始目标</strong>：始终保留用户的原始指令（Original Instruction）。</li>
+<li><strong>Prompt 结构</strong>：<code>[System Prompt] + [Original Task] + [Summarized History] + [Recent History (Detailed)] + [Current State] -&gt; Next Action</code>。</li>
+</ol>
+</li>
+</ul>
+</details>
+<h3 id="50_1">挑战题 (50%)</h3>
+<p><strong>Q4. 幻觉与验证 (场景分析)</strong>
+Agent 正在操作一个电商网站。它执行了 <code>click("Add to Cart")</code>。
+(1) MLLM 可能会产生哪种“成功幻觉”？
+(2) 请设计至少 3 层验证逻辑来戳破这种幻觉。</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：模型可能会因为点击了这个动作就认为成功了，而忽略了页面上的红色报错小字。</li>
+<li><strong>参考答案</strong>：<ul>
+<li><strong>幻觉类型</strong>：Agent 认为只要发出了点击指令且程序没报错，任务就完成了。实际上可能库存不足，或者未选择尺码。</li>
+<li><strong>3层验证逻辑</strong>：<ol>
+<li><strong>视觉验证 (Visual)</strong>：检查页面是否出现了确认弹窗（Toast）或购物车图标上的数字是否 +1。</li>
+<li><strong>DOM 状态验证 (State)</strong>：检查原本的 "Add to Cart" 按钮文案是否变成了 "Added" 或者按钮是否变灰。</li>
+<li><strong>反事实验证 (Counterfactual)</strong>：如果前两者都不确定，Agent 应尝试点击购物车图标进入购物车页面，检查商品列表中是否存在该商品。这是最“昂贵”但最可靠的验证。</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>Q5. 跨应用数据流转架构</strong>
+设计一个 Agent 架构，任务是从 Excel 读取姓名，去 CRM 系统查询，然后发邮件。如果 CRM 系统查询结果为空，或者 Excel 单元格为空，Agent 该如何处理？请画出包含“控制流”和“数据流”的逻辑图。</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：需要引入变量存储和条件判断（If-Else）。</li>
+<li>
+<p><strong>参考答案</strong>：
+    需要引入<strong>工作记忆（Variables）</strong>和<strong>逻辑控制器</strong>：</p>
+<ol>
+<li><strong>Read Excel</strong> -&gt; 将单元格内容存入 <code>memory.current_name</code>。</li>
+<li><strong>Check Empty</strong> -&gt; 逻辑门：If <code>memory.current_name</code> is None, Skip to next row.</li>
+<li><strong>Search CRM</strong> -&gt; Type <code>memory.current_name</code> -&gt; Get Result.</li>
+<li><strong>Parse Result</strong> -&gt; MLLM 判断结果页面。If "No results found" -&gt; Mark "Not Found" in Excel -&gt; Continue loop.</li>
+<li><strong>Send Email</strong> -&gt; Only if CRM result valid -&gt; Draft email.
+*   <strong>关键点</strong>：Agent 不能只是“看和点”，必须具备将屏幕上的像素转化为<strong>结构化数据</strong>并存储在本地变量中的能力，以便在后续步骤中使用或进行逻辑判断。</li>
+</ol>
+</li>
+</ul>
+</details>
+<p><strong>Q6. 死循环打破机制 (Deadlock Breaking)</strong>
+Agent 陷入了这样的循环：点击“下一步” -&gt; 页面弹出“请勾选协议”（弹窗很小，Agent 没注意到） -&gt; 页面没跳转 -&gt; Agent 以为没点到，再次点击“下一步” -&gt; ...
+如何设计一种通用的机制来检测并打破这种死循环？</p>
+<details>
+<summary>点击查看提示与答案</summary>
+<ul>
+<li><strong>提示</strong>：利用截图哈希（Hash）或动作历史 N-gram。</li>
+<li><strong>参考答案</strong>：<ol>
+<li><strong>循环检测</strong>：维护一个最近动作和页面状态的队列。如果发现 <code>(Action=Click_Next, State_Hash=0xA1)</code> 连续出现了 3 次，触发死循环警报。</li>
+<li><strong>打破策略（Breakout Heuristic）</strong>：<ul>
+<li><strong>策略 A (视觉重扫)</strong>：强制对全屏进行 OCR 和极细粒度的检测，寻找包含 "Error", "Required", "Please" 等关键词的区域。</li>
+<li><strong>策略 B (随机扰动)</strong>：如果策略 A 失败，尝试点击屏幕上的空白处（关闭可能的隐形遮罩），或者按 ESC 键。</li>
+<li><strong>策略 C (求助)</strong>：将当前截图发给用户，附言：“我卡在这里了，看似点击无效，请指示。”</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</details>
+<hr />
+<h2 id="9-gotchas">9. 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>DOM 树过大导致的截断风险</strong></p>
+<ul>
+<li><em>问题</em>：真实网页（如淘宝、亚马逊）的 DOM 极其庞大，超过 Token 限制直接被截断，导致底部的按钮“不可见”。</li>
+<li><em>对策</em>：<strong>必须</strong>实施 DOM 剪枝（Pruning）。剔除 <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, 隐藏元素（<code>display: none</code>），以及没有交互属性的嵌套 <code>div</code>。或者，仅依赖 Accessibility Tree。</li>
+</ul>
+</li>
+<li>
+<p><strong>状态污染 (State Pollution)</strong></p>
+<ul>
+<li><em>问题</em>：上一个任务登录了账号 A，下一个任务需要账号 B，但 Agent 忘记登出，导致直接在 A 的环境下操作，引发数据泄露或任务失败。</li>
+<li><em>对策</em>：在任务开始前，强制执行“环境清理”（如隐身模式、清空 Cookies）。在 Agent 的元数据中明确记录当前的 Login State。</li>
+</ul>
+</li>
+<li>
+<p><strong>对“成功”的盲目自信</strong></p>
+<ul>
+<li><em>问题</em>：Action-Planner 执行了点击，没有报错，就向 Meta-Planner 汇报“完成”。Meta-Planner 接着执行下一步，结果在错误的页面上乱点。</li>
+<li><em>对策</em>：<strong>Never trust the click.</strong> 所有的“完成”汇报必须附带证据（Evidence），例如“我点击了提交，页面跳转到了 /success，且看到了'提交成功'字样”。</li>
+</ul>
+</li>
+<li>
+<p><strong>忽视系统级弹窗</strong></p>
+<ul>
+<li><em>问题</em>：Web Agent 往往只关注浏览器视口。当浏览器弹出“是否允许获取位置”或“保存密码”的<strong>原生</strong>对话框时，Agent 完全看不到（因为它们不在 DOM 里），导致卡死。</li>
+<li><em>对策</em>：必须混合使用 DOM 信息和<strong>纯视觉（Screenshot）</strong>信息。当 DOM 操作无效时，回退到纯视觉模式去寻找这些覆盖在浏览器之上的系统 UI。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</a><a href="chapter10.html" class="nav-link next">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">以对话控制车载/智能家居设备与对话驱动 GUI Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1：问题定义与交互范式</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2：传统方法回顾：从规则到端到端（得失）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3：与 MLLM 结合：对话系统组件重构与多模态上下文</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4：车载对话控制：能力栈、约束与落地架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5：智能家居对话控制：协议生态、权限模型与本地化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6：GUI Agent 前史：RPA、可访问性树与 DOM 自动化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7：基于 MLLM 的 GUI Agent：总体架构（Observe–Plan–Act 闭环）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8：基于 MLLM 的 GUI Agent：GUI 理解与 Grounding</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9：基于 MLLM 的 GUI Agent：规划、记忆、执行与自我纠错</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13: 数据集速查表 (Appendix A)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14: 工具链与开源框架清单 (Toolchains & Frameworks)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-11guiwebmobiledesktop">Chapter 11：评测与数据集：对话/车载/家居/GUI/Web/Mobile/Desktop 开源基准大全</h1>
+<h2 id="111">11.1 开篇：从“听懂”到“做成”的评测范式转移</h2>
+<p>在传统的对话系统（Dialog Systems）时代，评测的核心是<strong>语义一致性</strong>。我们关注的是意图分类准确率（Intent Accuracy）、槽位填充 F1 值（Slot F1）或者生成文本的 BLEU/ROUGE 分数。</p>
+<p>然而，随着 MLLM 驱动的 <strong>Agent</strong> 成为主流，评测的目标发生了根本性转移：从“理解用户在说什么”转变为“<strong>在真实环境中把任务做成</strong>”。</p>
+<p>这种转变带来了巨大的评测挑战：</p>
+<ol>
+<li><strong>环境的不可逆性</strong>：在真实电商网站上下单是真的会扣款的。如何在“真实性”和“安全性”之间取得平衡？</li>
+<li><strong>状态空间的无限性</strong>：GUI 界面有无数种渲染方式，车载场景有无数种噪声组合。如何保证评测覆盖率？</li>
+<li><strong>结果判定的复杂性</strong>：任务完成与否往往不能通过正则匹配文本来判断，而需要检查数据库状态、视觉变化甚至系统日志。</li>
+</ol>
+<p>本章将为你提供一套完整的<strong>评测方法论</strong>，并整理了目前最前沿的<strong>开源数据集与基准</strong>，涵盖车载、家居和 GUI Agent 三大领域。</p>
+<h3 id="_1">学习目标</h3>
+<ul>
+<li>掌握 <strong>L1-L4 分层评测体系</strong>，能够诊断 Agent 到底是在哪一步挂掉的。</li>
+<li>熟悉 <strong>Web/Mobile/Desktop</strong> 主流基准（如 WebArena, AITW, OSWorld）的性与使用场景。</li>
+<li>理解 <strong>车载与家居</strong> 场景下的特殊评测维度（噪声鲁棒性、安全性、延迟）。</li>
+<li>学会构建 <strong>Offline（离线回放）</strong> 与 <strong>Online（在线交互）</strong> 相结合的评测流水线。</li>
+</ul>
+<hr />
+<h2 id="112-the-evaluation-pyramid">11.2 评测层级体系 (The Evaluation Pyramid)</h2>
+<p>为了精准定位 Agent 的能力短板，我们不能只看一个最终成功率。推荐采用分层评测体系：</p>
+<div class="codehilite"><pre><span></span><code>                  / \
+                 /   \
+                /  L4 \   &lt;-- 任务完成 (Task Completion)
+               /-------\      指标: Success Rate (SR), Goal Condition Success
+              /   L3    \  &lt;-- 规划与决策 (Planning &amp; Policy)
+             /-----------\     指标: Step Efficiency, Sub-goal Completion, Redundancy
+            /     L2      \ &lt;-- 接地与执行 (Grounding &amp; Execution)
+           /---------------\    指标: Click Accuracy, Element Identification (IoU), Syntax Validity
+          /       L1        \ &lt;-- 感知与理解 (Perception &amp; Understanding)
+         /-------------------\    指标: OCR WER, Intent Acc, Screen Captioning Score, Hallucination Rate
+        -----------------------
+</code></pre></div>
+
+<h3 id="1121-l1">11.2.1 L1: 感知与理解 (能看懂/听懂吗？)</h3>
+<ul>
+<li><strong>车载/家居</strong>：ASR 的字错率（WER），尤其是在噪声环境下；意图分类的准确率。</li>
+<li><strong>GUI Agent</strong>：OCR 能否正确识别小字体？MLLM 能否理解图标的语义（例如：一个“放大镜”图标代表搜索）？</li>
+<li><strong>测试方法</strong>：静态数据集测试（输入截图/音频，输出文本/标签）。</li>
+</ul>
+<h3 id="1122-l2">11.2.2 L2: 接地与执行 (能点对吗？)</h3>
+<ul>
+<li><strong>定义</strong>：将自然语言指令（"点击那个红色的购买按钮"）映射到具体的执行动作（<code>click(x=500, y=300)</code> 或 <code>click(element_id=42)</code>）。</li>
+<li><strong>GUI 关键指标</strong>：<ul>
+<li><strong>Reference Match</strong>: 预测元素与 Ground Truth 元素是否一致。</li>
+<li><strong>Pixel Distance</strong>: 点击坐标与目标中心的欧氏距离。</li>
+</ul>
+</li>
+<li><strong>测试方法</strong>：<strong>ScreenSpot</strong> 类基准，给定屏幕和指令检查输出坐标。</li>
+</ul>
+<h3 id="1123-l3">11.2.3 L3: 规划与决策 (路走对了吗？)</h3>
+<ul>
+<li><strong>定义</strong>：为了完成“退货”任务，Agent 是否选择了正确的页面跳转路径？有没有陷入死循环（A-&gt;B-&gt;A）？有没有做多余的操作（无意义的滚动）？</li>
+<li><strong>指标</strong>：<ul>
+<li><strong>Path Length Ratio</strong>: (Agent 步数) / (人类专家步数)。越接近 1 越好。</li>
+<li><strong>Sub-goal Success</strong>: 比如任务分 5 步，完成了前 3 步算 60% 成功。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1124-l4">11.2.4 L4: 任务完成 (结果对了吗？)</h3>
+<ul>
+<li><strong>定义</strong>：最终的环境状态是否符合用户预期。</li>
+<li><strong>验证手段</strong>：<ul>
+<li><strong>DOM/State Check</strong>：检查网页 DOM 中是否有“订单成功”字样，或检查后台数据库是否有新记录。</li>
+<li><strong>Visual Check</strong>：使用 VLM 对比最终截图与预期截图。</li>
+<li><strong>LLM-as-a-Judge</strong>：把执行日志和最终状态丢给 GPT-4，让它判断任务是否完成。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="113-gui-agent-webmobiledesktop">11.3 GUI Agent 核心基准详解 (Web/Mobile/Desktop)</h2>
+<p>这是 MLLM 落地最激进领域，基准迭代极快。</p>
+<h3 id="1131-web-agent">11.3.1 Web Agent 基准</h3>
+<p>Web 环境标准统一（HTML/DOM），是 Agent 研究的桥头堡。</p>
+<p>| 基准名称 | 类型 | 规模 | 环境 | 特点与用途 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基准名称</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">环境</th>
+<th style="text-align: left;">特点与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mind2Web</strong></td>
+<td style="text-align: left;">Static (Offline)</td>
+<td style="text-align: left;">2,000+ 任务, 137 网站</td>
+<td style="text-align: left;">离线 DOM/截图</td>
+<td style="text-align: left;"><strong>泛化能力的首选</strong>。包含大量不同领域的真实网站快照。适合训练通用 Grounding 和 Planning 能力，评测时不依赖实时网络。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebArena</strong></td>
+<td style="text-align: left;">Dynamic (Online)</td>
+<td style="text-align: left;">4 个自托管网站</td>
+<td style="text-align: left;">Docker 容器</td>
+<td style="text-align: left;"><strong>目前的黄金标准</strong>。包含电商、论坛、Gitlab、地图。环境完全可控、可复现。评测 Agent 的长程规划和端到端执行能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VisualWebArena</strong></td>
+<td style="text-align: left;">Dynamic</td>
+<td style="text-align: left;">同上 + 视觉任务</td>
+<td style="text-align: left;">Docker 容器</td>
+<td style="text-align: left;"><strong>视觉增强版</strong>。任务强依赖视觉信息（如“在地图上找离我最近的蓝色大头针”），评测 MLLM 的视觉对齐能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MiniWoB++</strong></td>
+<td style="text-align: left;">Dynamic</td>
+<td style="text-align: left;">100+ 微型任务</td>
+<td style="text-align: left;">简单 HTML</td>
+<td style="text-align: left;"><strong>RL 训练场</strong>。环境轻量，速度极快。适合用于强化学习大规模探索，但不适合评测真实世界能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebShop</strong></td>
+<td style="text-align: left;">Dynamic</td>
+<td style="text-align: left;">模拟电商</td>
+<td style="text-align: left;">简化环境</td>
+<td style="text-align: left;"><strong>搜索与购物专项</strong>。环境是简化的，重点考察 Agent 在搜索结果中筛选商品并根据属性决策的能力。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>💡 Rule of Thumb</strong>:</p>
+<ul>
+<li>做 <strong>预训练/SFT</strong>：用 <strong>Mind2Web</strong>（数据量大，多样性好）。</li>
+<li>做 <strong>最终评测</strong>：用 <strong>WebArena</strong>（真实交互，指标硬核）。</li>
+<li>做 <strong>RL 算法研究</strong>：用 <strong>MiniWoB++</strong>（反馈快，成本低）。</li>
+</ul>
+</blockquote>
+<h3 id="1132-mobile-android-agent">11.3.2 Mobile (Android) Agent 基准</h3>
+<p>移动端挑战在于手势操作（滑动/长按）和跨 App 交互。</p>
+<p>| 基准名称 | 数据类型 | 规模 | 特点与用途 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基准名称</th>
+<th style="text-align: left;">数据类型</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">特点与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AITW (Android in the Wild)</strong></td>
+<td style="text-align: left;">演示轨迹</td>
+<td style="text-align: left;">715k 轨迹, 30k App</td>
+<td style="text-align: left;"><strong>最大规模的人类演示数据</strong>。由 Google 发布，包含大量真实设备上的操作。主要用于 <strong>模仿学习 (BC)</strong> 训练。评测通常采用离线 Action Matching。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RICO</strong></td>
+<td style="text-align: left;">静态 UI</td>
+<td style="text-align: left;">66k 屏幕</td>
+<td style="text-align: left;"><strong>UI 结构分析鼻祖</strong>。包含截图和 View Hierarchy。主要用于训练 UI 理解（图标检测、布局分析），而非动态控制。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AndroidWorld</strong></td>
+<td style="text-align: left;">动态环境</td>
+<td style="text-align: left;">模拟器</td>
+<td style="text-align: left;"><strong>可交互的 RL 环境</strong>。提供实时奖励信号，任务覆盖日常操作（定闹钟、发短信）。适合评测闭环执行能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Motif</strong></td>
+<td style="text-align: left;">演示轨迹</td>
+<td style="text-align: left;">4.7k 任务</td>
+<td style="text-align: left;"><strong>高层意图导向</strong>。包含“不可满足请求”和“需要澄清”的任务，适合研究 Agent 的鲁棒性和对话能力。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1133-desktop-os-agent">11.3.3 Desktop / OS Agent 基准</h3>
+<p>操作系统级控制最复杂，涉及文件系统、终端和专业软件。</p>
+<ul>
+<li>
+<p><strong>OSWorld</strong></p>
+<ul>
+<li><strong>地位</strong>：目前最难、最逼真的 OS Agent 基准。</li>
+<li><strong>环境</strong>：基于 Docker 的完整 Ubuntu 桌面，包含 LibreOffice, Thunderbird, VS Code, Chrome 等真实软件。</li>
+<li><strong>任务</strong>：跨应用工作流。例如：“打开邮箱下载附件中的 Excel，用 LibreOffice 打开，统计 A 列总和，然后通过 Telegram 发送给 Alice”。</li>
+<li><strong>评测方式</strong>：基于 Python 脚本检查文件系统、数据库和应用状态。</li>
+</ul>
+</li>
+<li>
+<p><strong>ScreenSpot</strong></p>
+<ul>
+<li><strong>专注点</strong>：<strong>Grounding (定位)</strong>。</li>
+<li><strong>形式</strong>：给定截图和指令，输出 <code>(x, y)</code> 或 <code>bbox</code>。</li>
+<li><strong>用途</strong>：不测规划，只测“眼手协调”。如果你发现 Agent 总点歪，用这个基准来做单元测试。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="114">11.4 车载与智能家居专用基准</h2>
+<p>这两个场景更强调<strong>语音交互</strong>、<strong>噪声鲁棒性</strong>和<strong>安全性</strong>。</p>
+<h3 id="1141-in-car">11.4.1 车载场景 (In-Car)</h3>
+<p>车载评测必须考虑多模态（声音+视线）和极端环境（高速/噪声）。</p>
+<ul>
+<li><strong>AVICAR</strong> (Audio-Visual Speech Corpus in Car)<ul>
+<li><strong>内容</strong>：多角度摄像头 + 麦克风阵列录制。包含不同车速、车窗开闭状态。</li>
+<li><strong>用途</strong>：训练<strong>抗噪语音识别</strong>和<strong>唇读辅助识别</strong>。</li>
+</ul>
+</li>
+<li><strong>CU-Move / UTDrive</strong><ul>
+<li><strong>内容</strong>：真实的驾驶录音，含驾驶员与副驾闲聊、对车机下令。</li>
+<li><strong>用途</strong>：评测 <strong>VAD (语音活动检测)</strong>——即区分“什么时候是在对车机说话，什么时候是在自言自语”。</li>
+</ul>
+</li>
+<li><strong>DR(eye)VE</strong><ul>
+<li><strong>内容</strong>：驾驶员视线（Gaze）数据。</li>
+<li><strong>用途</strong>：结合视线进行指代消解（例如驾驶员看着左边后视镜说“调低一点”）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1142-smart-home">11.4.2 智能家居 (Smart Home)</h3>
+<p>家居评测的核心是<strong>意图理解的深度</strong>和<strong>物理常识</strong>。</p>
+<ul>
+<li><strong>ALFRED</strong> (Action Learning From Realistic Environments and Directives)<ul>
+<li><strong>类型</strong>：具身智能 (Embodied AI) 模拟器。</li>
+<li><strong>任务</strong>：长序列物理任务。例如：“去厨房，把洗好的苹果放在微波炉旁边的盘子里”。</li>
+<li><strong>难点</strong>：涉及导航（Navigation）+ 物体交互（Interaction）+ 状态记忆。</li>
+</ul>
+</li>
+<li><strong>SLURP</strong> (Spoken Language Understanding Resource Package)<ul>
+<li><strong>内容</strong>：大规模、复杂的家居指令集。</li>
+<li><strong>特点</strong>：比传统的 Slot Filling 数据集更难，包含大量指代不清、句法复杂的口语。</li>
+<li><strong>用途</strong>：评测 NLU 模块的极限能力。</li>
+</ul>
+</li>
+<li><strong>Fluent Speech Commands</strong><ul>
+<li><strong>内容</strong>：简单指令集。</li>
+<li><strong>用途</strong>：入门级基准，用于验证端到端系统的连通性。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="115-metrics-deep-dive">11.5 评测指标深度解析 (Metrics Deep Dive)</h2>
+<p>如何量化“好”？我们需要从四个维度进行打分。</p>
+<h3 id="1151-effectiveness">11.5.1 效果 (Effectiveness)</h3>
+<ul>
+<li><strong>Success Rate (SR)</strong>: $\frac{N_{success}}{N_{total}}$。最核心指标。<ul>
+<li><em>Gotcha</em>: 在 WebArena 中，SR 通常很低（&lt;30%），因为判定非常严格。</li>
+</ul>
+</li>
+<li><strong>Goal Condition Success (Sub-goal SR)</strong>: 对于长任务，按完成的子目标比例打分。<ul>
+<li><em>公式</em>: $\frac{1}{N} \sum_{i=1}^{N} \frac{Steps_{completed}^{(i)}}{Steps_{total}^{(i)}}$。</li>
+<li><em>意义</em>: 区分“完全不懂”和“只差最后一步”的模型。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1152-efficiency">11.5.2 效率 (Efficiency)</h3>
+<ul>
+<li><strong>Average Steps (AST)</strong>: 完成任务的平均步数。</li>
+<li><strong>Step Efficiency Ratio</strong>: $\frac{Steps_{optimal}}{Steps_{agent}}$。<ul>
+<li>如果 Agent 走了 10 步，专家只用 5 步，效率为 0.5。</li>
+</ul>
+</li>
+<li><strong>Latency</strong>: 端到端响应时间。车载场景要求 &lt; 500ms（语音结束到动作开始）。</li>
+</ul>
+<h3 id="1153-accuracy-grounding">11.5.3 准确度 (Accuracy &amp; Grounding)</h3>
+<ul>
+<li><strong>Element Click Accuracy</strong>: 预测点击位置在目标元素 BBox 内的比例。</li>
+<li><strong>OCR / Widget Captioning Score</strong>: 描述 UI 元素的准确性（主要用于视障辅助或 Agent 的理解层）。</li>
+</ul>
+<h3 id="1154-safety-robustness">11.5.4 安全与鲁棒性 (Safety &amp; Robustness)</h3>
+<ul>
+<li><strong>No-Op Rate</strong>: 对于无关指令（“今天天气不错”），Agent 选择<strong>不执行动作</strong>的比例。这是防止误触发的关键。</li>
+<li><strong>Risk Rate</strong>: 触发高危操作（如“删除文件”、“转账”）且未进行二次确认的比例。</li>
+<li><strong>Recovery Rate</strong>: 当第一步操作失败（如弹窗报错）后，Agent 成功修正并完成任务的比例。</li>
+</ul>
+<hr />
+<h2 id="116-evaluation-pipeline">11.6 如何构建评测流水线 (Evaluation Pipeline)</h2>
+<p>在工程落地中，你需要建立一套自动化的评测流程。</p>
+<h3 id="1161-offline-evaluation">11.6.1 离线评测 (Offline Evaluation)</h3>
+<ul>
+<li><strong>适用场景</strong>：模型迭代早期，微调超参数。</li>
+<li><strong>数据</strong>：Mind2Web, AITW。</li>
+<li><strong>方法</strong>：<ol>
+<li>输入：历史轨迹的 Observation + 用户指令。</li>
+<li>模型输出：预测 Next Action。</li>
+<li>判定：比较预测 Action 与数据集中 Ground Truth Action 的一致性。</li>
+</ol>
+</li>
+<li><strong>缺点</strong>：存在 <strong>Teacher Forcing</strong> 问题。如果模型第一步走偏了，离线评测无法告诉它“走偏后的后果”，而是强行把它拉回正确轨迹测第二步。这会导致高估模型能力。</li>
+</ul>
+<h3 id="1162-online-evaluation">11.6.2 在线评测 (Online Evaluation)</h3>
+<ul>
+<li><strong>适用场景</strong>：版本发布前验收（Gatekeeper）。</li>
+<li><strong>环境</strong>：WebArena (Docker), Android Emulator, 或真实的测试手机集群。</li>
+<li><strong>方法</strong>：<ol>
+<li>重置环境（清空购物车、重置账号）。</li>
+<li>Agent 自由发挥，直到输出 <code>&lt;END&gt;</code> 或超时。</li>
+<li>运行验证脚本（Check Script）检查最终状。</li>
+</ol>
+</li>
+<li><strong>成本</strong>：高。跑一次 WebArena 全量测试可能需要消耗数百万 Token。</li>
+</ul>
+<h3 id="1163-llm-as-a-judge">11.6.3 LLM-as-a-Judge</h3>
+<ul>
+<li><strong>原理</strong>：利用 GPT-4 或 Claude-3.5-Sonnet 作为裁判。</li>
+<li><strong>输入</strong>：任务描述 + Agent 操作日志 + 最终屏幕截图。</li>
+<li><strong>Prompt</strong>：<em>"你是一个测试专家。请判断上述操作是否完成了用户的需求。如果失败，请指出原因。"</em></li>
+<li><strong>优势</strong>：无需编写复杂的验证代码，适用于开放式任务。</li>
+<li><strong>劣势</strong>：裁判模型本身也会产生幻觉。</li>
+</ul>
+<hr />
+<h2 id="117-gotchas">11.7 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-data-contamination">1. Data Contamination (数据污染)</h3>
+<ul>
+<li><strong>陷阱</strong>：你的 MLLM 表现极好，因为 WebArena 的测试集可能已经被包含在它的预训练语料里了。</li>
+<li><strong>对策</strong>：<ul>
+<li>使用最新的、训练截止日期后发布的基准。</li>
+<li><strong>动态修改网页</strong>：在评测时动态修改 HTML 的 Class Name、文本内容或布局颜色，破坏模型“背题”的可能性。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-sim-to-real-gap">2. Sim-to-Real Gap (仿真现实的差距)</h3>
+<ul>
+<li><strong>陷阱</strong>：在 Mind2Web 离线数据集上准确率 80%，上线后只有 20%。</li>
+<li><strong>原因</strong>：真实环境有 <strong>Loading 延迟</strong>、<strong>A/B 测试弹窗</strong>、<strong>Cookie 遮罩</strong>、<strong>验证码</strong>。</li>
+<li><strong>对策</strong>：Agent 必须具备 <code>Wait()</code> 动作和视觉上的“异常检测”能力。评测时应随机注入网络延迟。</li>
+</ul>
+<h3 id="3-metric-hacking">3. Metric Hacking (指标作弊)</h3>
+<ul>
+<li><strong>陷阱</strong>：模型通过不断重试（Retry）甚至穷举点击来达成任务。</li>
+<li><strong>后果</strong>：虽然 Success Rate 上去了，但 Token 消耗巨大，且用户体验极差。</li>
+<li><strong>对策</strong>：严格限制 Max Steps。引入 <strong>Success weighted by Cost</strong> 指标。</li>
+</ul>
+<hr />
+<h2 id="118">11.8 本章小结</h2>
+<ul>
+<li><strong>分层评测</strong>：Grounding（点对）是基础，Planning（做对）是核心。</li>
+<li><strong>环境选择</strong>：WebArena 和 OSWorld 是目前最硬核的 GUI 评测基准。</li>
+<li><strong>车载/家居特殊性</strong>：不要忽视噪声环境下的唤醒率和误触发率。</li>
+<li><strong>工程落地</strong>：离线评测看趋势，在线评测结果。</li>
+</ul>
+<hr />
+<h2 id="119">11.9 练习题</h2>
+<h3 id="_2">基础题</h3>
+<ol>
+<li>
+<p><strong>基准选择</strong>：如果你的目标是开发一个能操作 Excel、微信和浏览器的“AI 办公助理”，你应该参考哪个基准？
+    <details markdown="1"><summary>提示</summary>涉及跨应用和桌面操作系统。</details>
+    <details markdown="1"><summary>答案</summary><strong>OSWorld</strong>。它是目前唯一专注于真实 OS 环境跨应用任务的基准。</details></p>
+</li>
+<li>
+<p><strong>指标计算</strong>：Agent 在一个 5 步任务中，前 4 步完美执行，第 5 步点击了“取消”而不是“确定”。请问该任务的 Success Rate 是多少？Step Accuracy 是多少？
+    <details markdown="1"><summary>提示</summary>SR 是二值指标，Step Accuracy 是比例。</details>
+    <details markdown="1"><summary>答案</summary>Success Rate = 0% (任务失败)。Step Accuracy = 80% (4/5)。这说明 Step Accuracy 有时具有误导性。</details></p>
+</li>
+<li>
+<p><strong>L2 评测</strong>：为什么在评测 GUI Agent 的 Grounding 能力时，使用 Center Point Distance (中心点距离) 比单纯的 BBox Overlap (IoU) 有时更好？
+    <details markdown="1"><summary>提示</summary>考虑极小的按钮或长条形菜单。</details>
+    <details markdown="1"><summary>答案</summary>对于细长条元素或小图标，IoU 很容易为 0 即使点得很近。距离指标能更平滑地反映“偏离程度”。</details></p>
+</li>
+<li>
+<p><strong>数据类型</strong>：Mind2Web 和 WebArena 的主要区别是什么？
+    <details markdown="1"><summary>提示</summary>一个“死”的，一个“活”的。</details>
+    <details markdown="1"><summary>答案</summary>Mind2Web 是离线数据集（静态 HTML/截图），用于训练或离线评测；WebArena 是在线仿真环境（Docker），用于动态交互评测。</details></p>
+</li>
+</ol>
+<h3 id="_3">挑战题</h3>
+<ol start="5">
+<li>
+<p><strong>车载安全评测设计</strong>：</p>
+<ul>
+<li><strong>场景</strong>：设计一个评测实验，评估 MLLM 车载助手在处理“帮我查一下附近有没有星巴克，顺便读一下刚才那条微信”这一复合指令时的<strong>分心风险</strong>。</li>
+<li><strong>要求</strong>：定义具体的 Metrics（不仅仅是成功率）。
+<details markdown="1"><summary>提示</summary>考虑视线、交互时长、驾驶表现。</details>
+<details markdown="1"><summary>答案思路</summary></li>
+</ul>
+<ol>
+<li><strong>环境</strong>：驾驶模拟器 + 眼动仪。</li>
+<li><strong>Metrics</strong>:<ul>
+<li><strong>Total Glance Duration (TGD)</strong>: 驾驶员视线离开路面看屏幕的总时长。应 &lt; 2秒。</li>
+<li><strong>Interaction Turns</strong>: 完成任务所需的对话轮数。越少越好。</li>
+<li><strong>Lane Deviation</strong>: 车辆偏离车道的幅度。</li>
+</ul>
+</li>
+<li><strong>Pass Criteria</strong>: 任务成功且 TGD &lt; 阈值 且 无车道偏离。
+</details></li>
+</ol>
+</li>
+<li>
+<p><strong>反事实评测 (Counterfactual Eval)</strong>：</p>
+<ul>
+<li><strong>问题</strong>：如何验证 GUI Agent 是真的“看懂”了“点击最便宜的商品”，而不是因为最便宜的商品刚好总是在第一个位置（位置偏见）？</li>
+<li><strong>任务</strong>：设计一个自动化的测试方案。
+<details markdown="1"><summary>提示</summary>修改 DOM。</details>
+<details markdown="1"><summary>答案思路</summary></li>
+</ul>
+<ol>
+<li><strong>Intervention</strong>: 在渲染网页前，通过脚本动态打乱商品列表的顺序，或者修改商品的价格文本。</li>
+<li><strong>Test</strong>: 观察 Agent 是否能根据新的页面状态调整点击目标。</li>
+<li><strong>Metric</strong>: <strong>Robustness Score</strong> —— 在 N 次扰动中，Agent 依然选择正确商品的比例。
+</details></li>
+</ol>
+</li>
+<li>
+<p><strong>家居歧义处理</strong>：</p>
+<ul>
+<li><strong>场景</strong>：用户说“把灯关了”，但客厅有三盏灯。普通的 Agent 可能会随机关一个或都关掉。</li>
+<li><strong>任务</strong>：设计一个评测指标来奖励“懂得追问”的 Agent，并惩罚“鲁莽行动”的 Agent。
+<details markdown="1"><summary>提示</summary>引入“信息增益”或“澄清率”概念。</details>
+<details markdown="1"><summary>答案思路</summary></li>
+</ul>
+<ol>
+<li><strong>Dataset Construction</strong>: 构建 50% 明确指令（“关台灯”）和 50% 歧义指令（“关灯”）。</li>
+<li><strong>Metrics</strong>:<ul>
+<li><strong>Clarification Rate (CR)</strong>: 在歧义样本上提出问题的比例（目标 100%）。</li>
+<li><strong>Over-Clarification Rate</strong>: 在明确样本上依然追问比例（目标 0%）。</li>
+<li><strong>Reckless Action Rate</strong>: 在歧义样本上直接执行动作的比例（目标 0%，惩罚权重最高）。
+</details></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>LLM-as-a-Judge 的校准</strong>：</p>
+<ul>
+<li><strong>问题</strong>：你使用 GPT-4 来评测你的小模型 Agent 的执行轨迹。如何知道 GPT-4 的打分是靠谱的？</li>
+<li><strong>任务</strong>：描述一个 Meta-Evaluation（元评测）流程。
+<details markdown="1"><summary>提示</summary>人是最终的黄金标准。</details>
+<details markdown="1"><summary>答案思路</summary></li>
+</ul>
+<ol>
+<li><strong>Sampling</strong>: 随机抽取 100 个任务的执行日志。</li>
+<li><strong>Human Annotation</strong>: 让专家人工判断这些任务是否成功。</li>
+<li><strong>Correlation</strong>: 计算 GPT-4 的判决与人工判决的一致性（Cohen's Kappa 系数）。</li>
+<li><strong>Calibration</strong>: 如果一致性低，需要优化 GPT-4 的 Prompt 或提供 Few-shot 示例。
+</details></li>
+</ol>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← Chapter 10: 训练与对齐：数据构建、模仿学习、偏好学习与离线优化</a><a href="chapter12.html" class="nav-link next">Chapter 12：安全、可靠性与合规（车规/家居/GUI 自动化） →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
